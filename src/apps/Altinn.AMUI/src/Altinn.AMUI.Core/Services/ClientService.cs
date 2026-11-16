@@ -66,8 +66,12 @@ namespace Altinn.AMUI.Core.Services
         public async Task<IEnumerable<AgentDelegationFE>> GetAgents(Guid party, string languageCode, CancellationToken cancellationToken = default)
         {
             IEnumerable<AgentDelegation> agents = await _clientDelegationClient.GetAgents(party, cancellationToken);
-            await EnrichResources(agents.SelectMany(agent => agent.Access), languageCode, cancellationToken);
-            return agents.Select(AgentDelegationFE.FromAgentDelegation).ToList();
+            List<AgentDelegationFE> retVal = agents.Select(AgentDelegationFE.FromAgentDelegation).ToList();
+            await EnrichResources(
+                ResourcesOf(retVal.SelectMany(agent => agent.Access))
+                    .Concat(ResourcesOf(retVal.SelectMany(agent => agent.SystemUserSets))),
+                languageCode, cancellationToken);
+            return retVal;
         }
 
         /// <inheritdoc />
@@ -110,8 +114,12 @@ namespace Altinn.AMUI.Core.Services
         public async Task<IEnumerable<AgentDelegationFE>> GetClientResources(Guid party, Guid from, string languageCode, CancellationToken cancellationToken = default)
         {
             IEnumerable<AgentDelegation> agents = await _clientDelegationClient.GetClientResources(party, from, cancellationToken);
-            await EnrichResources(agents.SelectMany(agent => agent.Access), languageCode, cancellationToken);
-            return agents.Select(AgentDelegationFE.FromAgentDelegation).ToList();
+            List<AgentDelegationFE> retVal = agents.Select(AgentDelegationFE.FromAgentDelegation).ToList();
+            await EnrichResources(
+                ResourcesOf(retVal.SelectMany(agent => agent.Access))
+                    .Concat(ResourcesOf(retVal.SelectMany(agent => agent.SystemUserSets))),
+                languageCode, cancellationToken);
+            return retVal;
         }
 
         /// <inheritdoc />
@@ -162,10 +170,13 @@ namespace Altinn.AMUI.Core.Services
         /// </summary>
         private async Task EnrichResources(IEnumerable<ClientDelegation.RoleAccessPackages> access, string languageCode, CancellationToken cancellationToken)
         {
-            List<IGrouping<string, CompactResource>> resourcesByRefId = access
-                .Where(roleAccess => roleAccess?.Resources != null)
-                .SelectMany(roleAccess => roleAccess.Resources)
-                .Where(resource => !string.IsNullOrEmpty(resource.RefId))
+            return EnrichResources(ResourcesOf(access), languageCode, cancellationToken);
+        }
+
+        private async Task EnrichResources(IEnumerable<CompactResource> resources, string languageCode, CancellationToken cancellationToken)
+        {
+            List<IGrouping<string, CompactResource>> resourcesByRefId = resources
+                .Where(resource => !string.IsNullOrEmpty(resource?.RefId))
                 .GroupBy(resource => resource.RefId)
                 .ToList();
 
@@ -194,6 +205,20 @@ namespace Altinn.AMUI.Core.Services
                     resource.Details = details;
                 }
             }
+        }
+
+        private static IEnumerable<CompactResource> ResourcesOf(IEnumerable<ClientDelegation.RoleAccessPackages> access)
+        {
+            return access
+                .Where(roleAccess => roleAccess?.Resources != null)
+                .SelectMany(roleAccess => roleAccess.Resources);
+        }
+
+        private static IEnumerable<CompactResource> ResourcesOf(IEnumerable<SystemUserSet> sets)
+        {
+            return sets
+                .Where(set => set?.Resources != null)
+                .SelectMany(set => set.Resources);
         }
     }
 }
