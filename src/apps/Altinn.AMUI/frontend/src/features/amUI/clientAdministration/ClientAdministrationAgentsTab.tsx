@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router';
 import { PartyType } from '@/dataObjects/dtos/Party';
 import { useAddAgentMutation, useGetAgentsQuery } from '@/rtk/features/clientApi';
 import { useGetRightHoldersQuery } from '@/rtk/features/connectionApi';
+import { useWithReturnTo } from '@/resources/hooks';
 
 import { AddAgentButton } from '../users/NewUserModal/AddAgentModal';
 import { UserSearch } from '../common/UserSearch/UserSearch';
@@ -31,6 +32,7 @@ const ClientAdministrationAgentsTabContent = ({ isActive }: ClientAdministration
   const { t } = useTranslation();
   const { openSnackbar } = useSnackbar();
   const navigate = useNavigate();
+  const withReturnTo = useWithReturnTo();
   const {
     data: agents,
     isLoading: isAgentsLoading,
@@ -112,7 +114,8 @@ const ClientAdministrationAgentsTabContent = ({ isActive }: ClientAdministration
           includeSelfAsChildOnIndirect={false}
           users={users}
           indirectUsers={indirectUsers}
-          getUserLink={(user) => `/clientadministration/agent/${user.id}`}
+          getUserLink={(user) => withReturnTo(`/clientadministration/agent/${user.id}`)}
+          persistSearchInUrl
           isLoading={isAgentsLoading || isIndirectLoading}
           isActionLoading={isIndirectFetching || isAdding}
           AddUserButton={
