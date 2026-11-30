@@ -110,7 +110,7 @@ test.describe('Systembruker endringsforespørsel', () => {
       await login.LoginToAccessManagement(testUser);
       await login.selectActor(testOrgName);
 
-      const systemUserUrl = `${env('SYSTEMUSER_URL')}`;
+      const systemUserUrl = `${env('BASE_URL')}/systemuser`;
       await page.goto(systemUserUrl + '/' + systemUserId);
 
       // Added by change request

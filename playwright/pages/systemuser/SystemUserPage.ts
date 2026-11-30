@@ -109,7 +109,7 @@ export class SystemUserPage {
   async deleteSystemUser(integrationTitle: string): Promise<void> {
     await this.deleteSystemUserButton.click();
     await this.finalDeleteSystemUserButton.click();
-    await expect(this.page).toHaveURL(`${env('SYSTEMUSER_URL')}/overview`);
+    await expect(this.page).toHaveURL(`${env('BASE_URL')}/systemuser/overview`);
     await expect(this.systemUserLink(integrationTitle)).toHaveCount(0);
   }
 
