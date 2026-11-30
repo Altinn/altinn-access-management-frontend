@@ -39,24 +39,31 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Install dependencies
         run: yarn --immutable
+      # All Playwright secrets live in one secret holding the whole playwright/config/.env,
+      # the same file developers use locally (see playwright/config/env.example).
+      - name: Write Playwright secrets to .env
+        working-directory: playwright
+        env:
+          PLAYWRIGHT_ENV: ${{ secrets.PLAYWRIGHT_ENV }}
+        run: |
+          if [ -z "$PLAYWRIGHT_ENV" ]; then
+            echo "::error::Secret PLAYWRIGHT_ENV is missing or empty"
+            exit 1
+          fi
+          printf '%s\n' "$PLAYWRIGHT_ENV" > config/.env
       - name: Running yarn tests
         working-directory: playwright
         env:
-          USERNAME_TEST_API: ${{ secrets.USERNAME_TEST_API }}
-          PASSWORD_TEST_API: ${{ secrets.PASSWORD_TEST_API }}
-          MASKINPORTEN_CLIENT_ID: ${{ secrets.MASKINPORTEN_CLIENT_ID }}
-          MASKINPORTEN_JWK: ${{ secrets.MASKINPORTEN_JWK }}
-          MASKINPORTEN_BEHALF_OF_CLIENT_ID: ${{ secrets.MASKINPORTEN_BEHALF_OF_CLIENT_ID }}
-          MASKINPORTEN_BEHALF_OF_JWK: ${{ secrets.MASKINPORTEN_BEHALF_OF_JWK }}
-          AT22_REGISTER_SUBSCRIPTION_KEY: ${{ secrets.AT22_REGISTER_SUBSCRIPTION_KEY }}
-          AT23_REGISTER_SUBSCRIPTION_KEY: ${{ secrets.AT23_REGISTER_SUBSCRIPTION_KEY }}
-          TT02_REGISTER_SUBSCRIPTION_KEY: ${{ secrets.TT02_REGISTER_SUBSCRIPTION_KEY }}
           ENVIRONMENT: ${{ inputs.environment }}
           PROJECT: ${{ inputs.project }}
           PLAYWRIGHT_HTML_OPEN: never
           # Same URL as the Azure upload below; the UU reporter links to it.
           REPORT_URL: https://playwrightreporting.z1.web.core.windows.net/${{ github.run_id }}-${{ inputs.environment }}/${{ inputs.environment }}/
         run: yarn run "env:${ENVIRONMENT}" --project "${PROJECT}" --workers=4
+      # Self-hosted runner: don't leave the secrets on disk for the next job.
+      - name: Remove Playwright secrets
+        if: always()
+        run: rm -f playwright/config/.env
       - name: Upload Playwright report
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
