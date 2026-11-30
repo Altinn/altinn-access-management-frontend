@@ -19,6 +19,7 @@ import { TechnicalErrorParagraphs } from '../../TechnicalErrorParagraphs';
 import { ValidationErrorMessage } from '../../ValidationErrorMessage';
 import type { InheritedStatusMessageType } from '../../useInheritedStatus';
 import { DelegationAction } from '../EditModal';
+import { LastModifiedInfo } from '../LastModifiedInfo';
 import { focusFirstEnabledButton, useRestoreFocusAfterSettled } from '../../RestoreFocus';
 
 import classes from './PartyInfo.module.css';
@@ -187,6 +188,11 @@ export const PartyInfo = ({
               >
                 {t('common.give_poa')}
               </DsButton>
+            )}
+            {userHasAccess && (
+              <LastModifiedInfo
+                permissions={accessPackage.permissions?.filter((p) => p.to?.id === party.id)}
+              />
             )}
           </div>
         </>
