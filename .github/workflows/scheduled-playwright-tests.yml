@@ -1,4 +1,11 @@
 name: Scheduled Playwright Tests
+run-name: >-
+  Scheduled Playwright Tests - ${{
+    github.event.schedule == '30 5 * * 1-5' && 'AT22' ||
+    github.event.schedule == '0 6 * * 1-5' && 'AT23' ||
+    github.event.schedule == '30 6 * * 1-5' && 'TT02' ||
+    'alle miljøer'
+  }}
 
 # Each environment runs at its own time on weekdays. They share the ID-porten/MinID
 # test environment, which rate-limits logins, so runs should not overlap.
