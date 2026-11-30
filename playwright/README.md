@@ -12,6 +12,8 @@ Run the below command to run Playwright tests with the environment in headless m
     yarn run env:TT02
 ```
 
+URLs and other non-secret settings per environment live in `playwright/config/environments.json`. Secrets (Maskinporten keys, subscription keys, test API credentials) are never committed: locally they go in the git-ignored `playwright/config/.env`, in CI they come from GitHub secrets.
+
 #### Useful command line options
 
 ```

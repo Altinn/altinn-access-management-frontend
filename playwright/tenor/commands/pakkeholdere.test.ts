@@ -3,7 +3,10 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { command } from './pakkeholdere';
 
 const mocks = vi.hoisted(() => ({ connection: vi.fn(), packages: vi.fn() }));
-vi.mock('playwright/util/helper', () => ({ loadEnv: vi.fn() }));
+vi.mock('playwright/util/helper', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  loadEnv: vi.fn(),
+}));
 vi.mock('playwright/api-requests/EnduserConnection', () => ({
   EnduserConnection: class {
     addConnection = mocks.connection;

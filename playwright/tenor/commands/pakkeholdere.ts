@@ -1,6 +1,6 @@
 import { EnduserConnection } from 'playwright/api-requests/EnduserConnection';
 import { Token } from 'playwright/api-requests/Token';
-import { loadEnv } from 'playwright/util/helper';
+import { ENVIRONMENTS, loadEnv } from 'playwright/util/helper';
 
 import { TenorApiRequests } from '../client/TenorApiRequests';
 import { fail, parseFlags, requirePositiveInt, unknownArg } from '../lib/cliArgs';
@@ -29,16 +29,8 @@ import type { Command } from './Command';
  *   yarn tenor pakkeholdere --env at23 --json
  */
 
-/** Miljøene scriptet kan sette opp testdata i. */
-const MILJOER = ['at22', 'at23', 'tt02'] as const;
-type Miljo = (typeof MILJOER)[number];
-
-/** AM-UIet per miljø, slik at utskriften kan peke rett på virksomheten. */
-const UI_URL: Record<Miljo, string> = {
-  at22: 'https://am.ui.at22.altinn.cloud/accessmanagement/ui/users',
-  at23: 'https://am.ui.at23.altinn.cloud/accessmanagement/ui/users',
-  tt02: 'https://am.ui.tt02.altinn.no/accessmanagement/ui/users',
-};
+/** Miljøene scriptet kan sette opp testdata i, fra config/environments.json. */
+const MILJOER = Object.keys(ENVIRONMENTS);
 
 /**
  * Hvor mange av brukerne som skal ha hver pakke. `alle` gir pakken til samtlige,
@@ -76,7 +68,7 @@ interface Pakkeholder {
 
 /** Resultatet av en oppsettskjøring i ett miljø. */
 interface Resultat {
-  miljo: Miljo;
+  miljo: string;
   organisasjonsnummer: string;
   virksomhetsnavn: string;
   dagligLeder: string;
@@ -92,7 +84,7 @@ interface Resultat {
 }
 
 interface Args {
-  miljo: Miljo;
+  miljo: string;
   antall: number;
   orgnr?: string;
   pakke?: string;
@@ -125,10 +117,10 @@ function parseArgs(argv: string[]): Args {
     {
       '--env': (next) => {
         const miljo = next();
-        if (!MILJOER.includes(miljo as Miljo)) {
+        if (!MILJOER.includes(miljo)) {
           fail(`Ugyldig miljø: ${miljo}. Gyldige: ${MILJOER.join(', ')}`);
         }
-        args.miljo = miljo as Miljo;
+        args.miljo = miljo;
       },
       '-n': (next) => (args.antall = Number(next())),
       '--antall': (next) => (args.antall = Number(next())),
@@ -329,7 +321,8 @@ async function run(argv: string[]): Promise<void> {
     organisasjonsnummer: virksomhet.organisasjonsnummer,
     virksomhetsnavn: rensTekst(virksomhet.navn),
     dagligLeder: virksomhet.dagligLeder,
-    uiUrl: UI_URL[args.miljo],
+    // AM-UIet i miljøet, slik at utskriften kan peke rett på virksomheten.
+    uiUrl: `${ENVIRONMENTS[args.miljo].BASE_URL}/users`,
     brukere: [],
     feil: [],
   };

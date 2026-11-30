@@ -2,6 +2,8 @@ import path from 'path';
 
 import dotenv from 'dotenv';
 
+import environments from '../config/environments.json';
+
 export function env(name: string): string {
   const value = process.env[name];
   if (value === undefined)
@@ -21,25 +23,35 @@ export function currentEnv(): string {
   return (process.env.environment ?? DEFAULT_ENV).toLowerCase();
 }
 
+/** Environments the tests can run against, keyed by name (at22, at23, tt02). */
+export const ENVIRONMENTS: Record<string, Record<string, string>> = environments;
+
 /**
- * Loads the playwright/config .env files for a given environment, in the same
- * order and with the same override semantics as playwright.config.ts:
- *   .env -> .env.<env> -> .env.local -> .env.<env>.local
+ * Loads the config for an environment into process.env:
+ *   1. URLs and other non-secret values from config/environments.json, plus ENV_NAME
+ *   2. Secrets from the git-ignored files .env -> .env.local -> .env.<env>.local,
+ *      later files overriding earlier ones (and the JSON values, for local tweaks).
  *
- * Shared by the standalone Tenor CLIs (run via tsx) so they don't each re-declare
- * their own loader. Pass `override: false` to keep already-set process.env values
- * (used when re-loading per environment in multi-env scripts).
+ * In CI the secrets come from GitHub secrets as shell variables instead.
+ * Shared by playwright.config.ts and the standalone Tenor CLIs (run via tsx).
  */
-export function loadEnv(envName: string, { override = true }: { override?: boolean } = {}): void {
+export function loadEnv(envName: string): void {
+  const config = ENVIRONMENTS[envName];
+  if (!config) {
+    throw new Error(
+      `Unknown environment "${envName}". Valid: ${Object.keys(ENVIRONMENTS).join(', ')}`,
+    );
+  }
+  Object.assign(process.env, config, { ENV_NAME: envName });
+
   const configDir = path.join(__dirname, '..', 'config');
   dotenv.config({
     path: [
       path.join(configDir, '.env'),
-      path.join(configDir, `.env.${envName}`),
       path.join(configDir, '.env.local'),
       path.join(configDir, `.env.${envName}.local`),
     ],
-    override,
+    override: true,
   });
 }
 
