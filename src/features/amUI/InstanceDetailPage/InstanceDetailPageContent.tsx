@@ -285,6 +285,9 @@ export const InstanceDetailPageContent = () => {
             instanceUrn={instanceUrn}
             toParty={selectedUser}
             availableActions={selectedUserAvailableActions}
+            permissions={instanceDelegations
+              .flatMap((d) => d.permissions)
+              .filter((p) => p.to?.id === selectedUser?.id)}
             onSuccess={
               selectedUserMode === 'delegate' ? () => modalRef.current?.close() : undefined
             }

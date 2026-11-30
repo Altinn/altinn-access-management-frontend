@@ -1158,7 +1158,8 @@
   },
   "party_info": {
     "delegate_confirmation": "Ønskjer du å gi <b>{{partyName}}</b> fullmakt til <b>{{packageName}}</b>? Brukaren vil få tilgang til alle tenestene i pakken.",
-    "revoke_confirmation": "Ønskjer du å slette fullmakta til <b>{{partyName}}</b> for <b>{{packageName}}</b>? Brukaren vil miste tilgang til alle tenestene i pakken."
+    "revoke_confirmation": "Ønskjer du å slette fullmakta til <b>{{partyName}}</b> for <b>{{packageName}}</b>? Brukaren vil miste tilgang til alle tenestene i pakken.",
+    "access_description": "Fullmakta gir <b>{{partyName}}</b> tilgang til alle tenestene i <b>{{packageName}}</b>."
   },
   "package_poa_details_page": {
     "page_title": "Tilgangspakke - Altinn",

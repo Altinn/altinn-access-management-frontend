@@ -82,9 +82,11 @@ export const PartyInfo = ({
         ? `${t('common.org_nr')} ${formatOrgNr(party.organizationIdentifier)}`
         : undefined;
 
-  const actionDescriptionKey = userHasAccess
-    ? 'party_info.revoke_confirmation'
-    : 'party_info.delegate_confirmation';
+  const actionDescriptionKey = !userHasAccess
+    ? 'party_info.delegate_confirmation'
+    : canRevoke
+      ? 'party_info.revoke_confirmation'
+      : 'party_info.access_description';
 
   return (
     <div className={classes.container}>

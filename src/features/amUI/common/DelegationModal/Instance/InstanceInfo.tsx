@@ -10,10 +10,10 @@ import {
   useDelegateInstanceRightsMutation,
   useUpdateInstanceRightsMutation,
   useRemoveInstanceMutation,
-  useGetInstancesQuery,
 } from '@/rtk/features/instanceApi';
 import type { ServiceResource } from '@/rtk/features/singleRights/singleRightsApi';
 import type { PartyEntity } from '@/dataObjects/dtos/Party';
+import type { Permissions } from '@/dataObjects/dtos/accessPackage';
 
 import { createErrorDetails } from '../../TechnicalErrorParagraphs/TechnicalErrorParagraphs';
 import { StatusSection } from '../../StatusSection/StatusSection';
@@ -38,6 +38,7 @@ export interface InstanceInfoProps {
   dialogLookup?: DialogLookup;
   toParty?: Pick<PartyEntity, 'id' | 'name' | 'type'>;
   availableActions?: DelegationAction[];
+  permissions?: Permissions[];
   onSuccess?: () => void;
 }
 
@@ -47,9 +48,10 @@ export const InstanceInfo = ({
   dialogLookup,
   toParty: toPartyProp,
   availableActions,
+  permissions,
   onSuccess,
 }: InstanceInfoProps) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const isSmall = useIsMobileOrSmaller();
   const { toParty: toPartyContext, fromParty, actingParty } = usePartyRepresentation();
   const toParty = toPartyProp ?? toPartyContext;
@@ -76,18 +78,6 @@ export const InstanceInfo = ({
     toPartyUuid,
     mode: canRevoke ? 'edit' : 'delegate',
   });
-
-  const { data: instanceDelegations } = useGetInstancesQuery(
-    {
-      party: actingParty?.id || '',
-      from: fromParty?.id,
-      to: toPartyUuid,
-      resource: resource.identifier,
-      instance: instanceUrn,
-      language: i18n.language,
-    },
-    { skip: !actingParty?.id || !fromParty?.id || !toPartyUuid || !hasAccess },
-  );
 
   const [delegateInstance] = useDelegateInstanceRightsMutation();
   const [updateInstance] = useUpdateInstanceRightsMutation();
@@ -294,9 +284,7 @@ export const InstanceInfo = ({
                   {t('common.delete_poa')}
                 </DsButton>
               )}
-              {hasAccess && (
-                <LastModifiedInfo permissions={instanceDelegations?.[0]?.permissions} />
-              )}
+              {hasAccess && <LastModifiedInfo permissions={permissions} />}
             </div>
           </>
         )}
