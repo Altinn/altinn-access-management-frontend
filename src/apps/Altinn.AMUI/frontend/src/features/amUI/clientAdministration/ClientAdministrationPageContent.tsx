@@ -105,10 +105,10 @@ export const ClientAdministrationPageContent = () => {
         </AmTabs.List>
         <AmTabs.Panel value='users'>
           {/* Only the active tab is mounted, as both tabs read the same search parameter. */}
-          {activeTab === 'users' && <ClientAdministrationAgentsTab isActive />}
+          {activeTab === 'users' && <ClientAdministrationAgentsTab />}
         </AmTabs.Panel>
         <AmTabs.Panel value='clients'>
-          {activeTab === 'clients' && <ClientAdministrationClientsTab isActive />}
+          {activeTab === 'clients' && <ClientAdministrationClientsTab />}
         </AmTabs.Panel>
       </AmTabs>
     </>

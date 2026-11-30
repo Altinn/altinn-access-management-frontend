@@ -22,13 +22,9 @@ import {
 
 import classes from './ClientAdministrationAgentsTab.module.css';
 
-type ClientAdministrationAgentsTabProps = {
-  isActive: boolean;
-};
-
 const AGENT_SEARCH_FALLBACK_ID = 'client_administration_agent_search';
 
-const ClientAdministrationAgentsTabContent = ({ isActive }: ClientAdministrationAgentsTabProps) => {
+const ClientAdministrationAgentsTabContent = () => {
   const { t } = useTranslation();
   const { openSnackbar } = useSnackbar();
   const navigate = useNavigate();
@@ -37,7 +33,7 @@ const ClientAdministrationAgentsTabContent = ({ isActive }: ClientAdministration
     data: agents,
     isLoading: isAgentsLoading,
     isError: isGetAgentsError,
-  } = useGetAgentsQuery(undefined, { skip: !isActive });
+  } = useGetAgentsQuery();
   const [addAgent, { isLoading: isAdding }] = useAddAgentMutation();
   const { fromParty } = usePartyRepresentation();
   const requestFocusOnDataChange = useRestoreFocusOnDataChange(agents);
@@ -52,7 +48,7 @@ const ClientAdministrationAgentsTabContent = ({ isActive }: ClientAdministration
       fromUuid: fromParty?.id ?? '',
       toUuid: '',
     },
-    { skip: !isActive || !fromParty?.id },
+    { skip: !fromParty?.id },
   );
 
   const users = useMemo(
@@ -140,11 +136,11 @@ const ClientAdministrationAgentsTabContent = ({ isActive }: ClientAdministration
   );
 };
 
-export const ClientAdministrationAgentsTab = (props: ClientAdministrationAgentsTabProps) => {
+export const ClientAdministrationAgentsTab = () => {
   const restoreFocus = useRestoreFocus();
   return (
     <RestoreFocusProvider restoreFocus={restoreFocus}>
-      <ClientAdministrationAgentsTabContent {...props} />
+      <ClientAdministrationAgentsTabContent />
     </RestoreFocusProvider>
   );
 };

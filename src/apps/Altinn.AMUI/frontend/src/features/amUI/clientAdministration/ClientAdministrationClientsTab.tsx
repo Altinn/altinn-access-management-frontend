@@ -29,13 +29,7 @@ const buildClientUsers = (clients?: Client[]): UserSearchNode[] => {
   );
 };
 
-type ClientAdministrationClientsTabProps = {
-  isActive: boolean;
-};
-
-export const ClientAdministrationClientsTab = ({
-  isActive,
-}: ClientAdministrationClientsTabProps) => {
+export const ClientAdministrationClientsTab = () => {
   const { t } = useTranslation();
   const [roleFilterParam, setRoleFilter] = useUrlSearchParamList(ROLE_PARAM);
   // The URL can be edited by hand: only pass known roles on to the backend.
@@ -50,12 +44,7 @@ export const ClientAdministrationClientsTab = ({
     data: clients,
     isLoading: isClientsLoading,
     isError: isClientsError,
-  } = useGetClientsQuery(
-    { roles: roleFilter },
-    {
-      skip: !isActive,
-    },
-  );
+  } = useGetClientsQuery({ roles: roleFilter });
 
   const filteredClients = useMemo(() => {
     if (!clients || showDeleted) {

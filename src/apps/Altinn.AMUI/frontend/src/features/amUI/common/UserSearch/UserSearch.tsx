@@ -88,8 +88,8 @@ export const UserSearch: React.FC<UserSearchProps> = ({
   const trimmedQuery = debouncedQuery.trim();
 
   useEffect(() => {
-    setUrlQuery(debouncedQuery);
-  }, [debouncedQuery, setUrlQuery]);
+    setUrlQuery(trimmedQuery);
+  }, [trimmedQuery, setUrlQuery]);
   const isQuery = trimmedQuery !== '' || hasActiveAdditionalFilters;
   const hasFiltersOnly = hasActiveAdditionalFilters && trimmedQuery === '';
 
