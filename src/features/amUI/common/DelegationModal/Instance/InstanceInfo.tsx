@@ -10,6 +10,7 @@ import {
   useDelegateInstanceRightsMutation,
   useUpdateInstanceRightsMutation,
   useRemoveInstanceMutation,
+  useGetInstancesQuery,
 } from '@/rtk/features/instanceApi';
 import type { ServiceResource } from '@/rtk/features/singleRights/singleRightsApi';
 import type { PartyEntity } from '@/dataObjects/dtos/Party';
@@ -21,6 +22,7 @@ import { usePartyRepresentation } from '../../PartyRepresentationContext/PartyRe
 import { getMissingAccessMessage } from '../missingAccessUtils';
 import { useRightsSection } from '../utils/useRightsSection';
 import { DelegationAction } from '../EditModal';
+import { LastModifiedInfo } from '../LastModifiedInfo';
 import { RightsSection } from '../SingleRights/RightsSection';
 import { ResourceAlert } from '../SingleRights/ResourceAlert';
 import { ResourceInfoSkeleton } from '../SingleRights/ResourceInfoSkeleton';
@@ -47,7 +49,7 @@ export const InstanceInfo = ({
   availableActions,
   onSuccess,
 }: InstanceInfoProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const isSmall = useIsMobileOrSmaller();
   const { toParty: toPartyContext, fromParty, actingParty } = usePartyRepresentation();
   const toParty = toPartyProp ?? toPartyContext;
@@ -74,6 +76,18 @@ export const InstanceInfo = ({
     toPartyUuid,
     mode: canRevoke ? 'edit' : 'delegate',
   });
+
+  const { data: instanceDelegations } = useGetInstancesQuery(
+    {
+      party: actingParty?.id || '',
+      from: fromParty?.id,
+      to: toPartyUuid,
+      resource: resource.identifier,
+      instance: instanceUrn,
+      language: i18n.language,
+    },
+    { skip: !actingParty?.id || !fromParty?.id || !toPartyUuid || !hasAccess },
+  );
 
   const [delegateInstance] = useDelegateInstanceRightsMutation();
   const [updateInstance] = useUpdateInstanceRightsMutation();
@@ -279,6 +293,9 @@ export const InstanceInfo = ({
                 >
                   {t('common.delete_poa')}
                 </DsButton>
+              )}
+              {hasAccess && (
+                <LastModifiedInfo permissions={instanceDelegations?.[0]?.permissions} />
               )}
             </div>
           </>

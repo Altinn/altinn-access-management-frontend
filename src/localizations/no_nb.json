@@ -431,6 +431,8 @@
     "package_delegation_description": "Åpne et område for å se hvilke tilgangspakker det inneholder.",
     "name_will_receive": "<strong>{{name}}</strong> vil få:",
     "name_has_the_following": "<strong>{{name}}</strong> har:",
+    "last_modified_by": "Tildelt av {{name}} ({{date}})",
+    "last_modified": "Tildelt {{date}}",
     "name_requests_access_to": "<strong>{{name}}</strong> ber om:",
     "give_poa": "Gi fullmakt",
     "success_message": "Fullmakt gitt til {{name}}",
