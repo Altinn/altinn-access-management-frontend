@@ -29,10 +29,10 @@ export const ENVIRONMENTS: Record<string, Record<string, string>> = environments
 /**
  * Loads the config for an environment into process.env:
  *   1. URLs and other non-secret values from config/environments.json, plus ENV_NAME
- *   2. Secrets from the git-ignored files .env -> .env.local -> .env.<env>.local,
- *      later files overriding earlier ones (and the JSON values, for local tweaks).
- *
- * In CI the secrets come from GitHub secrets as shell variables instead.
+ *   2. Secrets: in CI from the PLAYWRIGHT_ENV variable (the GitHub secret holding
+ *      the whole .env file), locally from the git-ignored files
+ *      .env -> .env.local -> .env.<env>.local, later files overriding earlier ones
+ *      (and the JSON values, for local tweaks).
  * Shared by playwright.config.ts and the standalone Tenor CLIs (run via tsx).
  */
 export function loadEnv(envName: string): void {
@@ -43,6 +43,10 @@ export function loadEnv(envName: string): void {
     );
   }
   Object.assign(process.env, config, { ENV_NAME: envName });
+
+  if (process.env.PLAYWRIGHT_ENV) {
+    Object.assign(process.env, dotenv.parse(process.env.PLAYWRIGHT_ENV));
+  }
 
   const configDir = path.join(__dirname, '..', 'config');
   dotenv.config({
