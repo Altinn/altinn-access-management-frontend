@@ -43,6 +43,11 @@ export interface PartyInfoProps {
 
 const defaultActions: DelegationAction[] = [];
 
+const getActionDescriptionKey = (userHasAccess: boolean, canRevoke: boolean) => {
+  if (!userHasAccess) return 'party_info.delegate_confirmation';
+  return canRevoke ? 'party_info.revoke_confirmation' : 'party_info.access_description';
+};
+
 export const PartyInfo = ({
   party,
   accessPackage,
@@ -82,11 +87,7 @@ export const PartyInfo = ({
         ? `${t('common.org_nr')} ${formatOrgNr(party.organizationIdentifier)}`
         : undefined;
 
-  const actionDescriptionKey = !userHasAccess
-    ? 'party_info.delegate_confirmation'
-    : canRevoke
-      ? 'party_info.revoke_confirmation'
-      : 'party_info.access_description';
+  const actionDescriptionKey = getActionDescriptionKey(userHasAccess, canRevoke);
 
   return (
     <div className={classes.container}>

@@ -9,7 +9,7 @@
       "permissions": [
         {
           "from": {
-            "id": "123"
+            "id": "mocked-party-uuid"
           },
           "to": {
             "id": "456"

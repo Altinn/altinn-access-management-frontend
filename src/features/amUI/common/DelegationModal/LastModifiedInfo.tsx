@@ -5,6 +5,8 @@ import type { Permissions } from '@/dataObjects/dtos/accessPackage';
 import { formatDateToNorwegian } from '@/resources/utils';
 import { formatEntityDisplayName } from '@/resources/utils/reporteeUtils';
 
+import { usePartyRepresentation } from '../PartyRepresentationContext/PartyRepresentationContext';
+
 import classes from './DelegationModal.module.css';
 
 interface LastModifiedInfoProps {
@@ -13,7 +15,15 @@ interface LastModifiedInfoProps {
 
 export const LastModifiedInfo = ({ permissions }: LastModifiedInfoProps) => {
   const { t } = useTranslation();
-  const permission = permissions?.find((p) => p.lastModified);
+  const { fromParty } = usePartyRepresentation();
+  // Only the direct permission, as in isInherited.
+  const permission = permissions?.find(
+    (p) =>
+      p.lastModified &&
+      p.role?.code === 'rettighetshaver' &&
+      !p.via &&
+      p.from?.id === fromParty?.id,
+  );
 
   if (!permission?.lastModified) {
     return null;
