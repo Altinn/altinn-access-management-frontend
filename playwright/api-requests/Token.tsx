@@ -149,9 +149,7 @@ export class Token {
       {
         headers: {
           PlatformAccessToken: await this.getPlatformToken(),
-          'Ocp-Apim-Subscription-Key': env(
-            `${this.environment.toUpperCase()}_REGISTER_SUBSCRIPTION_KEY`,
-          ),
+          'Ocp-Apim-Subscription-Key': env('REGISTER_SUBSCRIPTION_KEY'),
         },
         json: { data: [urn] },
       },

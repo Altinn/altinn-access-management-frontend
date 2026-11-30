@@ -42,8 +42,8 @@ jobs:
       - name: Running yarn tests
         working-directory: playwright
         env:
-          # All Playwright secrets as one .env-formatted secret; read by loadEnv in util/helper.ts.
-          PLAYWRIGHT_ENV: ${{ secrets.PLAYWRIGHT_ENV }}
+          # All Playwright secrets as one JSON secret (layout: playwright/config/secrets.example.json).
+          PLAYWRIGHT_SECRETS: ${{ secrets.PLAYWRIGHT_SECRETS }}
           ENVIRONMENT: ${{ inputs.environment }}
           PROJECT: ${{ inputs.project }}
           PLAYWRIGHT_HTML_OPEN: never

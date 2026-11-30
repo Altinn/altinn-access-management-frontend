@@ -1,6 +1,5 @@
+import fs from 'fs';
 import path from 'path';
-
-import dotenv from 'dotenv';
 
 import environments from '../config/environments.json';
 
@@ -26,13 +25,16 @@ export function currentEnv(): string {
 /** Environments the tests can run against, keyed by name (at22, at23, tt02). */
 export const ENVIRONMENTS: Record<string, Record<string, string>> = environments;
 
+type Values = Record<string, unknown>;
+
 /**
- * Loads the config for an environment into process.env:
- *   1. URLs and other non-secret values from config/environments.json, plus ENV_NAME
- *   2. Secrets: in CI from the PLAYWRIGHT_ENV variable (the GitHub secret holding
- *      the whole .env file), locally from the git-ignored files
- *      .env -> .env.local -> .env.<env>.local, later files overriding earlier ones
- *      (and the JSON values, for local tweaks).
+ * Loads everything for an environment into process.env:
+ *   1. Non-secret values (URLs) from config/environments.json, plus ENV_NAME
+ *   2. Secrets: `shared`, then the environment's own block, from
+ *      config/secrets.json locally (git-ignored, see secrets.example.json) or the
+ *      PLAYWRIGHT_SECRETS variable in CI (the GitHub secret holding the same JSON).
+ *
+ * Object values (JWKs) are stored as JSON strings.
  * Shared by playwright.config.ts and the standalone Tenor CLIs (run via tsx).
  */
 export function loadEnv(envName: string): void {
@@ -42,21 +44,26 @@ export function loadEnv(envName: string): void {
       `Unknown environment "${envName}". Valid: ${Object.keys(ENVIRONMENTS).join(', ')}`,
     );
   }
-  Object.assign(process.env, config, { ENV_NAME: envName });
-
-  if (process.env.PLAYWRIGHT_ENV) {
-    Object.assign(process.env, dotenv.parse(process.env.PLAYWRIGHT_ENV));
-  }
-
-  const configDir = path.join(__dirname, '..', 'config');
-  dotenv.config({
-    path: [
-      path.join(configDir, '.env'),
-      path.join(configDir, '.env.local'),
-      path.join(configDir, `.env.${envName}.local`),
-    ],
-    override: true,
+  const secrets = readSecrets();
+  Object.assign(process.env, config, toEnv(secrets.shared), toEnv(secrets[envName]), {
+    ENV_NAME: envName,
   });
+}
+
+function readSecrets(): Record<string, Values | undefined> {
+  const file = path.join(__dirname, '..', 'config', 'secrets.json');
+  const json =
+    process.env.PLAYWRIGHT_SECRETS ?? (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '{}');
+  return JSON.parse(json) as Record<string, Values | undefined>;
+}
+
+function toEnv(values: Values = {}): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(values).map(([key, value]) => [
+      key,
+      typeof value === 'string' ? value : JSON.stringify(value),
+    ]),
+  );
 }
 
 /**

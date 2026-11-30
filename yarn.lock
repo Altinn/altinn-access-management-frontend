@@ -7909,7 +7909,6 @@ __metadata:
     axe-html-reporter: "npm:^2.2.11"
     cross-env: "npm:^7.0.3"
     csv-parse: "npm:^7.0.0"
-    dotenv: "npm:^16.6.1"
     jsonwebtoken: "npm:^9.0.2"
   languageName: unknown
   linkType: soft

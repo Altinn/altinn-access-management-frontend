@@ -33,9 +33,7 @@ export class RegisterApiRequests {
     url.searchParams.set('fields', 'party,person,organization,user');
     const headers = {
       PlatformAccessToken: await this.token.getPlatformToken(),
-      'Ocp-Apim-Subscription-Key': env(
-        `${env('ENV_NAME').toUpperCase()}_REGISTER_SUBSCRIPTION_KEY`,
-      ),
+      'Ocp-Apim-Subscription-Key': env('REGISTER_SUBSCRIPTION_KEY'),
       'Content-Type': 'application/json',
     };
     for (let offset = 0; offset < unique.length; offset += 100) {
