@@ -106,8 +106,8 @@ export const UserListItems = ({
           return (
             <UserListItem
               key={item.id}
-              {...item}
               titleAs='span'
+              {...item}
               collapsible={collapsible}
               expanded={expanded}
               onClick={collapsible ? handleClick : item.onClick}
