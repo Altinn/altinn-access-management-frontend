@@ -119,7 +119,7 @@
     "too_many_subunits_warning": "Denne virksomheten har for mange underenheter til å inkludere dem i nedlastingen. Dette er noe vi jobber med å løse, men for nå må du laste ned hver underenhet for seg hvis du ønsker denne informasjonen."
   },
   "info_banner": {
-    "info": "Altinn-rollene fases ut nå.",
+    "info": "Altinn-rollene fases ut.",
     "link": "Sørg for at rette personer har fullmakt."
   },
   "error_page": {
@@ -1221,6 +1221,9 @@
     "alert_body_p3": "Velg menypunktet «Brukere», finn ønsket bruker og tildel tilgangspakker eller enkelttjenester.",
     "alert_link": "Les mer om tilgangspakker og fullmakter",
     "alert_link_href": "https://info.altinn.no/hjelp/ny-tilgangsstyring/",
+    "phase_out_dialog_heading": "Altinn-rollene fases ut. Sørg for at rette personer har fullmakt før 31. desember",
+    "phase_out_dialog_body": "Roller du tidligere har gitt eller fått i gamle Altinn, må så snart som mulig erstattes med tilgangspakker eller enkelttjenester.",
+    "phase_out_dialog_button": "Ok, skjønner",
     "your_content_heading": "Dine fullmakter",
     "shortcut_links_heading": "Andre fullmakter",
     "other_links_heading": "Annet",
