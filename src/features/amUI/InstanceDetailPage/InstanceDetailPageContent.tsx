@@ -269,6 +269,7 @@ export const InstanceDetailPageContent = () => {
         <EditModal
           ref={modalRef}
           ariaLabel={t('delegation_modal.aria_label.instance')}
+          data-size='sm'
           openWithError={actionError}
           onClose={() => {
             // Restore focus synchronously to the row that opened the modal before clearing state.
