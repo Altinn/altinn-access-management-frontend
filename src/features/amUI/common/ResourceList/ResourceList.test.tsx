@@ -150,7 +150,7 @@ describe('ResourceList', () => {
 
     render(<ResourceList resources={resources} />);
 
-    await user.click(screen.getByRole('button', { name: 'resource_list.all_serviceowners' }));
+    await user.click(screen.getByRole('button', { name: /resource_list.all_serviceowners/i }));
     await user.click(screen.getByRole('option', { name: /Skatteetaten/i }));
 
     expect(screen.getByRole('button', { name: /Skatt Service/i })).toBeInTheDocument();
@@ -180,7 +180,7 @@ describe('ResourceList', () => {
 
     render(<ResourceList resources={resources} />);
 
-    await user.click(screen.getByRole('button', { name: 'resource_list.all_serviceowners' }));
+    await user.click(screen.getByRole('button', { name: /resource_list.all_serviceowners/i }));
     const ownerSearch = screen.getByRole('combobox');
     await user.type(ownerSearch, 'Skatt');
 

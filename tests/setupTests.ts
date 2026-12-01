@@ -25,6 +25,15 @@ Object.defineProperty(document, 'getAnimations', {
   writable: true,
 });
 
+// ResizeObserver is not implemented by jsdom, but is used by the design system (e.g. menu
+// virtualization in filter menus). jsdom does no layout, so there are never any resizes to report.
+class ResizeObserverMock implements ResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+globalThis.ResizeObserver ??= ResizeObserverMock;
+
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query) => ({
