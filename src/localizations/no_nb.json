@@ -119,7 +119,7 @@
     "too_many_subunits_warning": "Denne virksomheten har for mange underenheter til å inkludere dem i nedlastingen. Dette er noe vi jobber med å løse, men for nå må du laste ned hver underenhet for seg hvis du ønsker denne informasjonen."
   },
   "info_banner": {
-    "info": "Altinn-rollene fases ut.",
+    "info": "Altinn-rollene fases ut nå.",
     "link": "Sørg for at rette personer har fullmakt."
   },
   "error_page": {
