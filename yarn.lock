@@ -19,9 +19,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@altinn/altinn-components@npm:^0.81.0":
-  version: 0.81.0
-  resolution: "@altinn/altinn-components@npm:0.81.0"
+"@altinn/altinn-components@npm:^0.81.3":
+  version: 0.81.3
+  resolution: "@altinn/altinn-components@npm:0.81.3"
   dependencies:
     "@digdir/designsystemet-css": "npm:^1.14.0"
     "@digdir/designsystemet-react": "npm:^1.14.0"
@@ -34,7 +34,7 @@ __metadata:
   peerDependencies:
     react: ">=18.3.1 || ^19.0.0"
     react-dom: ">=18.3.1 || ^19.0.0"
-  checksum: 10/cf166d2dbeb70db5492c9c2e34c4bdbfedff0cc4d9f5c72ef91c0015e7238b84653ad5c09bc9cca8b8a77125f35b91a383c1bb7c56cb3b27ba83b2704159d23a
+  checksum: 10/575bb3266adde798151e785f6526bc3531be21808edab704c606dfb70634cb3ff2639c73890f85a688739ca4c7a89ccb0251882a8512785f68a9ae1b0e381614
   languageName: node
   linkType: hard
 
@@ -3295,7 +3295,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "access-management@workspace:."
   dependencies:
-    "@altinn/altinn-components": "npm:^0.81.0"
+    "@altinn/altinn-components": "npm:^0.81.3"
     "@axe-core/playwright": "npm:^4.10.2"
     "@eslint/js": "npm:^9.34.0"
     "@navikt/aksel-icons": "npm:^8.11.1"
