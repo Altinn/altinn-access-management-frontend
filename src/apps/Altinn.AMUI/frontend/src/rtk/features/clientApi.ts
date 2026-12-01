@@ -227,7 +227,7 @@ export const clientApi = createApi({
     }),
     addAgent: builder.mutation<AssignmentDto, AddAgentArgs>({
       query: (args) =>
-        'personInput' in args
+        args.personInput !== undefined
           ? {
               url: `agents/person?party=${getCookie('AltinnPartyUuid')}`,
               method: 'POST',
