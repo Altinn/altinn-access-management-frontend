@@ -29,7 +29,7 @@ namespace Altinn.AMUI.Mocks.Mocks
         }
 
         /// <inheritdoc />
-        public Task<AuthorizedParty> GetPartyFromReporteeListIfExists(Guid partyUuid)
+        public Task<AuthorizedParty> GetPartyFromReporteeListIfExists(Guid partyUuid, CancellationToken cancellationToken = default)
         {
             try
             {
@@ -52,7 +52,7 @@ namespace Altinn.AMUI.Mocks.Mocks
         }
 
         /// <inheritdoc />
-        public Task<List<AuthorizedParty>> GetReporteeListForUser()
+        public Task<List<AuthorizedParty>> GetReporteeListForUser(CancellationToken cancellationToken = default)
         {
             try
             {
