@@ -20,7 +20,7 @@ namespace Altinn.AMUI.Mocks.Mocks
         }
 
         /// <inheritdoc />
-        public Task<DialogLookup> GetDialogLookupByInstanceRef(string authorizationToken, string languageCode, string instanceRef)
+        public Task<DialogLookup> GetDialogLookupByInstanceRef(string authorizationToken, string languageCode, string instanceRef, CancellationToken cancellationToken = default)
         {
             string fileName = instanceRef[(instanceRef.LastIndexOf('/') + 1)..];
             string path = Path.Combine(_dataFolder, $"{fileName}.json");
