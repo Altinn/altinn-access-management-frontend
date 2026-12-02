@@ -67,8 +67,6 @@ const defaultOptions = {
   from: [{ id: 'skatteetaten', name: 'Skatteetaten' }],
   by: [{ id: 'helle-hovedadmin', name: 'Helle Hovedadmin' }],
   resource: [{ id: 'altinn:lonn:read', name: 'altinn:lonn:read' }],
-  source: [],
-  activitytype: [{ id: 'type-scope-created', name: 'Scope delegert' }],
 };
 
 const renderTab = () =>
@@ -113,8 +111,6 @@ describe('ActivityLogTab', () => {
       to: [],
       by: [],
       resource: [],
-      source: [],
-      typeId: [],
       after: undefined,
       before: undefined,
     };
@@ -127,7 +123,7 @@ describe('ActivityLogTab', () => {
         ...search,
         orderBy: 'When',
         pageSize: ACTIVITY_LOG_FILTER_PAGE_SIZE,
-        fields: ['to', 'by', 'resource', 'source', 'activitytype'],
+        fields: ['to', 'by', 'resource'],
       },
       { skip: false },
     );
@@ -137,7 +133,7 @@ describe('ActivityLogTab', () => {
     );
   });
 
-  it('offers a picker per field the area reports, besides the period', async () => {
+  it('offers a picker per field the area reports that the tab supports, besides the period', async () => {
     setActivityLog({ pages: [] });
     renderTab();
 
@@ -146,10 +142,13 @@ describe('ActivityLogTab', () => {
     expect(screen.getByText('activity_log_page.filter_party_to')).toBeInTheDocument();
     expect(screen.getByText('activity_log_page.filter_field.by')).toBeInTheDocument();
     expect(screen.getByText('activity_log_page.filter_field.resource')).toBeInTheDocument();
-    expect(screen.getByText('activity_log_page.filter_field.source')).toBeInTheDocument();
-    expect(screen.getByText('activity_log_page.filter_field.activitytype')).toBeInTheDocument();
     expect(screen.getByText('activity_log_page.filter_date')).toBeInTheDocument();
     expect(screen.queryByText('activity_log_page.filter_party_from')).not.toBeInTheDocument();
+    // The area reports source and activity type too, but the tab does not offer them.
+    expect(screen.queryByText('activity_log_page.filter_field.source')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('activity_log_page.filter_field.activitytype'),
+    ).not.toBeInTheDocument();
   });
 
   it('offers only the filters whose field the area reports', async () => {
@@ -171,18 +170,18 @@ describe('ActivityLogTab', () => {
     expect(screen.queryByText('activity_log_page.filter_field.by')).not.toBeInTheDocument();
   });
 
-  it('narrows the query by the parameter of the field a value is chosen in', async () => {
+  it('narrows the query by the field a value is chosen in', async () => {
     setActivityLog({ pages: [] });
     renderTab();
 
-    await addFilter('activity_log_page.filter_field.activitytype');
-    await userEvent.click(screen.getByText('Scope delegert'));
+    await addFilter('activity_log_page.filter_field.resource');
+    await userEvent.click(screen.getByText('altinn:lonn:read'));
 
     expect(activityLogApi.useGetActivityLogInfiniteQuery).toHaveBeenLastCalledWith(
-      expect.objectContaining({ typeId: ['type-scope-created'], resource: [] }),
+      expect.objectContaining({ resource: ['altinn:lonn:read'], by: [] }),
     );
     expect(activityLogApi.useGetActivityLogFilterOptionsQuery).toHaveBeenLastCalledWith(
-      expect.objectContaining({ typeId: ['type-scope-created'] }),
+      expect.objectContaining({ resource: ['altinn:lonn:read'] }),
       { skip: false },
     );
   });
@@ -235,7 +234,7 @@ describe('ActivityLogTab', () => {
       expect.objectContaining({
         direction: 'to',
         from: [],
-        fields: ['from', 'by', 'resource', 'source', 'activitytype'],
+        fields: ['from', 'by', 'resource'],
       }),
       { skip: false },
     );

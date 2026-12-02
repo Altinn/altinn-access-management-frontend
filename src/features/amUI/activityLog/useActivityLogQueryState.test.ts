@@ -85,14 +85,10 @@ describe('getActivityLogValueFilters', () => {
     ]);
   });
 
-  it('maps every other field to its own filter and query parameter, skipping unknown ones', () => {
+  it('maps every other field to its own filter and query parameter, skipping the ones not offered', () => {
     expect(
       getActivityLogValueFilters(['resource', 'source', 'activitytype', 'somethingnew'], 'from'),
-    ).toEqual([
-      { name: 'resource', field: 'resource', param: 'resource' },
-      { name: 'source', field: 'source', param: 'source' },
-      { name: 'activitytype', field: 'activitytype', param: 'typeId' },
-    ]);
+    ).toEqual([{ name: 'resource', field: 'resource', param: 'resource' }]);
   });
 });
 

@@ -28,8 +28,6 @@ export const ACTIVITY_LOG_FIELD_PARAMS: Record<string, ActivityLogListParam> = {
   role: 'role',
   package: 'package',
   resource: 'resource',
-  source: 'source',
-  activitytype: 'typeId',
 };
 
 /** One picker on the tab: its filter key, the field whose values it offers and the parameter it narrows. */
