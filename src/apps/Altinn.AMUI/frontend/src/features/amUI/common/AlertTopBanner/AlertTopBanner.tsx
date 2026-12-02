@@ -1,6 +1,6 @@
 import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { Alert, DsLink, type LanguageCode, Typography } from '@altinn/altinn-components';
+import { Alert, type LanguageCode, Typography } from '@altinn/altinn-components';
 
 import { useLanguageCode } from '@/resources/hooks/useLanguageCode';
 
@@ -50,7 +50,7 @@ export const AlertTopBanner = () => {
             i18nKey='alert_top_banner.content'
             components={{
               a: (
-                <DsLink
+                <a
                   href={getHelpLink(languageCode)}
                   target='_blank'
                   rel='noopener noreferrer'
