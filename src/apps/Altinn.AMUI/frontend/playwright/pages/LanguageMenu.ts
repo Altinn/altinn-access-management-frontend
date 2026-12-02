@@ -65,8 +65,8 @@ export class LanguageMenu {
   constructor(page: Page) {
     this.page = page;
 
-    this.bokmal = page.getByRole('button', { name: 'Norsk (bokmål)' });
-    this.nynorsk = page.getByRole('button', { name: 'Norsk (nynorsk)' });
+    this.bokmal = page.getByRole('button', { name: 'Bokmål' });
+    this.nynorsk = page.getByRole('button', { name: 'Nynorsk' });
     this.english = page.getByRole('button', { name: 'English' });
   }
 
