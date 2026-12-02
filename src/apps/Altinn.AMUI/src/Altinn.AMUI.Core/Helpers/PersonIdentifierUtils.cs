@@ -1,5 +1,5 @@
 using System.Globalization;
-using Altinn.AccessManagement.UI.Core.Models.Connections;
+using Altinn.AMUI.Core.Models.Connections;
 
 namespace Altinn.AMUI.Core.Helpers
 {
