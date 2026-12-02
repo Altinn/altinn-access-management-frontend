@@ -47,7 +47,7 @@ namespace Altinn.AccessManagement.UI.Mocks.Mocks
         /// <inheritdoc />
         public Task<List<ServiceResource>> GetResourceList(bool includeMigratedApps = false, CancellationToken cancellationToken = default)
         {
-            return GetResources();
+            return GetResources(cancellationToken);
         }
 
         /// <inheritdoc />

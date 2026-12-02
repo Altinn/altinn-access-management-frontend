@@ -93,7 +93,7 @@ namespace Altinn.AccessManagement.UI.Mocks.Mocks
             try
             {
                 string dataPath = Path.Combine(dataFolder, "SingleRight", "CreateDelegation", $"{resourceId}.json");
-                string jsonResponse = await File.ReadAllTextAsync(dataPath);
+                string jsonResponse = await File.ReadAllTextAsync(dataPath, cancellationToken);
 
                 return new HttpResponseMessage(HttpStatusCode.OK);
             }
@@ -111,7 +111,7 @@ namespace Altinn.AccessManagement.UI.Mocks.Mocks
             try
             {
                 string dataPath = Path.Combine(dataFolder, "SingleRight", "CreateDelegation", $"{resourceId}.json");
-                string jsonResponse = await File.ReadAllTextAsync(dataPath);
+                string jsonResponse = await File.ReadAllTextAsync(dataPath, cancellationToken);
 
                 return new HttpResponseMessage(HttpStatusCode.OK);
             }
