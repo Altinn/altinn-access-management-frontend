@@ -40,7 +40,7 @@ namespace Altinn.AccessManagement.UI.Mocks.Mocks
         }
 
         /// <inheritdoc/>
-        public async Task<Dictionary<string, OrgData>> GetOrgData()
+        public async Task<Dictionary<string, OrgData>> GetOrgData(CancellationToken cancellationToken = default)
         {
             var orgData = new Dictionary<string, OrgData>();
 
