@@ -222,7 +222,6 @@ namespace Altinn.AMUI.Controllers
             try
             {
                 await _singleRightService.RevokeResourceAccess(party, from, to, resourceId, cancellationToken);
-                // Never return the downstream response: serialized, it includes the user's token.
                 return NoContent();
             }
             catch (HttpStatusException statusEx)
