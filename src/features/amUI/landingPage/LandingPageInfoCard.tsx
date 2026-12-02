@@ -77,7 +77,7 @@ export const LandingPageInfoCard = ({ isLoading, isOrganization }: LandingPageIn
           !isLoading &&
           isOrganization &&
           !isPhaseOutDialogClosed &&
-          window.featureFlags?.showRolesRemovedAlert
+          !window.featureFlags?.showRolesRemovedAlert
         }
         closeButton={t('common.close')}
         onClose={closePhaseOutDialog}
