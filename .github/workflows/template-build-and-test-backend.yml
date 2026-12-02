@@ -19,6 +19,8 @@ jobs:
           dotnet-version: ${{ env.dotnet_version }}
       - name: Install RepoCtl
         run: dotnet tool install --global Altinn.Authorization.RepoCtl.Cli --version "${{ env.repoctlVersion }}"
+      - name: Restore
+        run: dotnet restore
       # Solution files and `dotnet format --verify-no-changes`
       - name: Check repository
         run: repoctl check

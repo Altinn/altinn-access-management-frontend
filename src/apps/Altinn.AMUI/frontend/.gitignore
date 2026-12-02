@@ -9,6 +9,9 @@
 
 /node_modules/
 
+# Vite build output
+/dist/
+
 # Playwright report files
 playwright/playwright-report
 playwright/test-results

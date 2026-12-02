@@ -281,7 +281,7 @@ Feature flags let us turn functionality on and off per environment without chang
 
 When a feature becomes permanent, remove the flag again: the constant, the appsettings entries, the `global.d.ts` entry, all usages, and the Terraform definition.
 
-**⚠️ Deploy ordering in altinn-authorization-tmp:** the Terraform pipeline there applies the configuration of the commit that triggered each run, and runs are approved manually per environment — nothing enforces ordering. If an older run is approved _after_ a newer one, the older configuration wins and recently added flags are **deleted** from the store, losing their toggle state; the next up-to-date run recreates them disabled. If our flags unexpectedly disappear or reset in the portal, re-run the newest "CD: Apps" run in that repo and re-toggle the flags.
+**⚠️ Run "Terraform: Shared" from an up-to-date `main`:** Terraform applies the configuration of the commit the run uses. A run on an older commit, for example a re-run of an old run, or on a branch without the newest flags, **deletes** those flags from the store, and they lose their toggle state. The next up-to-date run recreates them disabled. If our flags disappear or reset in the portal, run "Terraform: Shared" with the `hub` environment from `main`, then toggle the flags again.
 
 # Build, Deploy and Release
 
@@ -361,8 +361,8 @@ Use [PascalCase](https://techterms.com/definition/pascalcase) for component file
 
 ### Code style
 
-We use [eslint](https://eslint.org/), [prettier](https://prettier.io/), typescript, and automatically set up git hooks to enforce
-these on commits. To avoid confusion, it is recommended to set this up in your IDE.
+We use [eslint](https://eslint.org/), [prettier](https://prettier.io/) and typescript. CI checks lint and formatting with `yarn lint`
+on pull requests, so set up your IDE to fix these on save.
 
 ### Visual Studio Code
 
