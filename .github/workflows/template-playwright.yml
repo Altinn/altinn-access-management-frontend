@@ -42,15 +42,8 @@ jobs:
       - name: Running yarn tests
         working-directory: playwright
         env:
-          USERNAME_TEST_API: ${{ secrets.USERNAME_TEST_API }}
-          PASSWORD_TEST_API: ${{ secrets.PASSWORD_TEST_API }}
-          MASKINPORTEN_CLIENT_ID: ${{ secrets.MASKINPORTEN_CLIENT_ID }}
-          MASKINPORTEN_JWK: ${{ secrets.MASKINPORTEN_JWK }}
-          MASKINPORTEN_BEHALF_OF_CLIENT_ID: ${{ secrets.MASKINPORTEN_BEHALF_OF_CLIENT_ID }}
-          MASKINPORTEN_BEHALF_OF_JWK: ${{ secrets.MASKINPORTEN_BEHALF_OF_JWK }}
-          AT22_REGISTER_SUBSCRIPTION_KEY: ${{ secrets.AT22_REGISTER_SUBSCRIPTION_KEY }}
-          AT23_REGISTER_SUBSCRIPTION_KEY: ${{ secrets.AT23_REGISTER_SUBSCRIPTION_KEY }}
-          TT02_REGISTER_SUBSCRIPTION_KEY: ${{ secrets.TT02_REGISTER_SUBSCRIPTION_KEY }}
+          # All Playwright secrets as one JSON secret (layout: playwright/config/secrets.example.json).
+          PLAYWRIGHT_SECRETS: ${{ secrets.PLAYWRIGHT_SECRETS }}
           ENVIRONMENT: ${{ inputs.environment }}
           PROJECT: ${{ inputs.project }}
           PLAYWRIGHT_HTML_OPEN: never

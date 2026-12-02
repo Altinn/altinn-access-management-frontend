@@ -107,11 +107,10 @@ reported to stderr. HTTP errors or malformed responses fail the command.
 Consumers requiring a user ID must also check `altinn.user.userId`; a party need
 not have a user. IDs must be regenerated separately for AT22, AT23 and TT02.
 
-The existing `playwright/config/.env*` loader supplies Tenor/Maskinporten settings.
-Enrichment additionally uses `API_BASE_URL`, `ENV_NAME`, `USERNAME_TEST_API`,
-`PASSWORD_TEST_API`, and `<ENV>_REGISTER_SUBSCRIPTION_KEY` (e.g.
-`AT23_REGISTER_SUBSCRIPTION_KEY`). Keep these in local environment configuration;
-`API_BASE_URL` and `ENV_NAME` must correspond to the requested `--env`.
+`loadEnv` supplies Tenor/Maskinporten settings from `playwright/config/environments.json`
+and `secrets.json`. Enrichment additionally uses `API_BASE_URL`, `ENV_NAME`,
+`USERNAME_TEST_API`, `PASSWORD_TEST_API` and the environment's `REGISTER_SUBSCRIPTION_KEY`,
+all set for the requested `--env`.
 Register uses a platform access token from the existing test token generator.
 
 Run the isolated, mocked Register checks from the repository root:

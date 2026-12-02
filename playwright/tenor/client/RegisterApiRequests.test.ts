@@ -14,7 +14,7 @@ vi.mock('../../util/helper', () => ({
     ({
       API_BASE_URL: 'https://platform.at23.altinn.cloud',
       ENV_NAME: 'at23',
-      AT23_REGISTER_SUBSCRIPTION_KEY: 'test-key',
+      REGISTER_SUBSCRIPTION_KEY: 'test-key',
     })[name],
 }));
 

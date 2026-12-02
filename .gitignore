@@ -382,6 +382,7 @@ playwright/test-results
 playwright/jsonReports
 *storybook.log
 playwright/config/.env
+playwright/config/secrets.json
 accessibility-violation*
 
 # Storybook build files

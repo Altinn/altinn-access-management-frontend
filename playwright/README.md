@@ -12,6 +12,8 @@ Run the below command to run Playwright tests with the environment in headless m
     yarn run env:TT02
 ```
 
+URLs and other non-secret settings per environment live in `playwright/config/environments.json`. Secrets live in the git-ignored `playwright/config/secrets.json`, with the same per-environment layout plus a `shared` block; copy `secrets.example.json` to start. In CI the same JSON is the GitHub secret `PLAYWRIGHT_SECRETS`.
+
 #### Useful command line options
 
 ```
@@ -108,10 +110,10 @@ The project includes support for Maskinporten authentication for thorough integr
    - Note down your client ID
 
 3. **Configure environment variables**:
-   - Copy `playwright/config/env.example` to `playwright/config/.env`
-   - Fill in the required values:
+   - Copy `playwright/config/secrets.example.json` to `playwright/config/secrets.json`
+   - Fill in, under `shared`:
      - `MASKINPORTEN_CLIENT_ID`: Your client ID from step 2
-     - `MASKINPORTEN_JWK`: The private key from step 1 (as JSON string)
+     - `MASKINPORTEN_JWK`: The private key from step 1 (as a JSON object)
 
 ### Running Maskinporten Tests
 

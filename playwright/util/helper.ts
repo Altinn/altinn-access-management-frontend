@@ -1,6 +1,7 @@
+import fs from 'fs';
 import path from 'path';
 
-import dotenv from 'dotenv';
+import environments from '../config/environments.json';
 
 export function env(name: string): string {
   const value = process.env[name];
@@ -21,26 +22,48 @@ export function currentEnv(): string {
   return (process.env.environment ?? DEFAULT_ENV).toLowerCase();
 }
 
+/** Environments the tests can run against, keyed by name (at22, at23, tt02). */
+export const ENVIRONMENTS: Record<string, Record<string, string>> = environments;
+
+type Values = Record<string, unknown>;
+
 /**
- * Loads the playwright/config .env files for a given environment, in the same
- * order and with the same override semantics as playwright.config.ts:
- *   .env -> .env.<env> -> .env.local -> .env.<env>.local
+ * Loads everything for an environment into process.env:
+ *   1. Non-secret values (URLs) from config/environments.json, plus ENV_NAME
+ *   2. Secrets: `shared`, then the environment's own block, from
+ *      config/secrets.json locally (git-ignored, see secrets.example.json) or the
+ *      PLAYWRIGHT_SECRETS variable in CI (the GitHub secret holding the same JSON).
  *
- * Shared by the standalone Tenor CLIs (run via tsx) so they don't each re-declare
- * their own loader. Pass `override: false` to keep already-set process.env values
- * (used when re-loading per environment in multi-env scripts).
+ * Object values (JWKs) are stored as JSON strings.
+ * Shared by playwright.config.ts and the standalone Tenor CLIs (run via tsx).
  */
-export function loadEnv(envName: string, { override = true }: { override?: boolean } = {}): void {
-  const configDir = path.join(__dirname, '..', 'config');
-  dotenv.config({
-    path: [
-      path.join(configDir, '.env'),
-      path.join(configDir, `.env.${envName}`),
-      path.join(configDir, '.env.local'),
-      path.join(configDir, `.env.${envName}.local`),
-    ],
-    override,
+export function loadEnv(envName: string): void {
+  const config = ENVIRONMENTS[envName];
+  if (!config) {
+    throw new Error(
+      `Unknown environment "${envName}". Valid: ${Object.keys(ENVIRONMENTS).join(', ')}`,
+    );
+  }
+  const secrets = readSecrets();
+  Object.assign(process.env, config, toEnv(secrets.shared), toEnv(secrets[envName]), {
+    ENV_NAME: envName,
   });
+}
+
+function readSecrets(): Record<string, Values | undefined> {
+  const file = path.join(__dirname, '..', 'config', 'secrets.json');
+  const json =
+    process.env.PLAYWRIGHT_SECRETS ?? (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '{}');
+  return JSON.parse(json) as Record<string, Values | undefined>;
+}
+
+function toEnv(values: Values = {}): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(values).map(([key, value]) => [
+      key,
+      typeof value === 'string' ? value : JSON.stringify(value),
+    ]),
+  );
 }
 
 /**

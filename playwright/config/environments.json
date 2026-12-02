@@ -1,0 +1,14 @@
+{
+  "at22": {
+    "BASE_URL": "https://am.ui.at22.altinn.cloud/accessmanagement/ui",
+    "API_BASE_URL": "https://platform.at22.altinn.cloud"
+  },
+  "at23": {
+    "BASE_URL": "https://am.ui.at23.altinn.cloud/accessmanagement/ui",
+    "API_BASE_URL": "https://platform.at23.altinn.cloud"
+  },
+  "tt02": {
+    "BASE_URL": "https://am.ui.tt02.altinn.no/accessmanagement/ui",
+    "API_BASE_URL": "https://platform.tt02.altinn.no"
+  }
+}
