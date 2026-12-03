@@ -1,9 +1,0 @@
-.modalDialog {
-  max-width: 992px;
-  max-height: calc(100vh - var(--ds-spacing-8));
-  overflow-y: auto;
-}
-
-.triggerButton {
-  width: fit-content;
-}
