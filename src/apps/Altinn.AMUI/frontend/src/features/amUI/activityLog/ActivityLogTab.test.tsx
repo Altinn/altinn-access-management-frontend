@@ -63,9 +63,15 @@ const setActivityLog = ({
 
 /** What the pickers offer before the user searches, by field. */
 const defaultOptions = {
-  to: [{ id: 'lise-larsen-as', name: 'Lise Larsen AS' }],
+  to: [
+    { id: 'lise-larsen-as', name: 'Lise Larsen AS' },
+    { id: 'fysio-partner-as', name: 'Fysio Partner AS' },
+  ],
   from: [{ id: 'skatteetaten', name: 'Skatteetaten' }],
-  by: [{ id: 'helle-hovedadmin', name: 'Helle Hovedadmin' }],
+  by: [
+    { id: 'helle-hovedadmin', name: 'Helle Hovedadmin' },
+    { id: 'kari-klientadmin', name: 'Kari Klientadmin' },
+  ],
   resource: [{ id: 'altinn:lonn:read', name: 'altinn:lonn:read' }],
 };
 
@@ -183,6 +189,32 @@ describe('ActivityLogTab', () => {
     expect(activityLogApi.useGetActivityLogFilterOptionsQuery).toHaveBeenLastCalledWith(
       expect.objectContaining({ resource: ['altinn:lonn:read'] }),
       { skip: false },
+    );
+  });
+
+  it('narrows to one party at a time, the last one chosen', async () => {
+    setActivityLog({ pages: [] });
+    renderTab();
+
+    await addFilter('activity_log_page.filter_party_to');
+    await userEvent.click(screen.getByText('Lise Larsen AS'));
+    await userEvent.click(screen.getByText('Fysio Partner AS'));
+
+    expect(activityLogApi.useGetActivityLogInfiniteQuery).toHaveBeenLastCalledWith(
+      expect.objectContaining({ to: ['fysio-partner-as'] }),
+    );
+  });
+
+  it('combines every value chosen in the other pickers', async () => {
+    setActivityLog({ pages: [] });
+    renderTab();
+
+    await addFilter('activity_log_page.filter_field.by');
+    await userEvent.click(screen.getByText('Helle Hovedadmin'));
+    await userEvent.click(screen.getByText('Kari Klientadmin'));
+
+    expect(activityLogApi.useGetActivityLogInfiniteQuery).toHaveBeenLastCalledWith(
+      expect.objectContaining({ by: ['helle-hovedadmin', 'kari-klientadmin'] }),
     );
   });
 

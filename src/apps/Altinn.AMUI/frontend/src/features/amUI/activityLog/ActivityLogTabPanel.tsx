@@ -69,22 +69,24 @@ export interface ActivityLogTabPanelProps {
   onLoadMore?: () => void;
 }
 
-interface ValueFilterSearch {
+interface ValueFilterSettings {
   /** Receives the search text as typed, and '' when the search is cleared or the picker closes. */
   onSearch?: (term: string) => void;
   isLoading?: boolean;
+  /** Whether choosing a value replaces the previous choice instead of adding to it. */
+  singleSelect?: boolean;
 }
 
 /**
- * A searchable multi-select over (id, name) pairs, for the party and "performed by" filters. The
- * picker also narrows the options it has client-side, with the same substring match as the server,
+ * A searchable picker over (id, name) pairs: a single choice for the party filter, any number for
+ * the other value filters. The picker also narrows the options it has client-side, with the same substring match as the server,
  * so the server's hits stay visible while a lookup is under way.
  */
 const toValueFilter = (
   name: string,
   title: string,
   values: ActivityLogFilterValueDto[],
-  { onSearch, isLoading }: ValueFilterSearch,
+  { onSearch, isLoading, singleSelect = false }: ValueFilterSettings,
 ): FilterProps => ({
   id: name,
   name,
@@ -108,7 +110,7 @@ const toValueFilter = (
     id: `${name}-${value.id}`,
     value: value.id,
     name,
-    role: 'checkbox',
+    role: singleSelect ? 'radio' : 'checkbox',
     label: value.name,
     searchWords: [value.name],
   })),
@@ -156,6 +158,8 @@ export const ActivityLogTabPanel = ({
     toValueFilter(filter.name, valueFilterLabel(filter), valueFilterOptions[filter.name], {
       onSearch: onValueFilterSearch && ((term) => onValueFilterSearch(filter.name, term)),
       isLoading: filter.isLoading,
+      // The log is read for one counterpart at a time; the other filters combine freely.
+      singleSelect: filter.name === ACTIVITY_LOG_PARTY_FILTER,
     }),
   );
   const dateFilter: FilterProps = {
