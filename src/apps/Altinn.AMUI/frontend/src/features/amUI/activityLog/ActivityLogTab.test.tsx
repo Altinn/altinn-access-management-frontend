@@ -198,6 +198,16 @@ describe('ActivityLogTab', () => {
 
     await addFilter('activity_log_page.filter_party_to');
     await userEvent.click(screen.getByText('Lise Larsen AS'));
+
+    // One choice is the whole answer, so the picker closes on it.
+    expect(screen.queryByText('Fysio Partner AS')).not.toBeInTheDocument();
+    expect(activityLogApi.useGetActivityLogInfiniteQuery).toHaveBeenLastCalledWith(
+      expect.objectContaining({ to: ['lise-larsen-as'] }),
+    );
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'activity_log_page.filter_party_to: Lise Larsen AS' }),
+    );
     await userEvent.click(screen.getByText('Fysio Partner AS'));
 
     expect(activityLogApi.useGetActivityLogInfiniteQuery).toHaveBeenLastCalledWith(
