@@ -1,6 +1,8 @@
 {
   "common": {
     "beta": "Beta",
+    "belongs_to_package_one": "Part of the access package:",
+    "belongs_to_package_other": "Part of the access packages:",
     "start": "Start",
     "error": "Error",
     "restart": "Restart",

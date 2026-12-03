@@ -1,6 +1,8 @@
 {
   "common": {
     "beta": "Beta",
+    "belongs_to_package_one": "Tilhører tilgangspakken:",
+    "belongs_to_package_other": "Tilhører tilgangspakkene:",
     "start": "Start",
     "error": "Feil",
     "restart": "Start på nytt",

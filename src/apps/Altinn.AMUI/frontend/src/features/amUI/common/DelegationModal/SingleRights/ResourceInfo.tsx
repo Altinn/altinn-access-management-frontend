@@ -25,6 +25,7 @@ import { DelegationAction } from '../EditModal';
 import { isExpiredResource } from '../../ResourceList/utils';
 import { focusFirstEnabledButton, useRestoreFocusAfterSettled } from '../../RestoreFocus';
 import { useCanRedelegateResource, useRevokeConfirmation } from '../../RevokeConfirmation';
+import { ResourcePackages } from '../../ResourcePackages/ResourcePackages';
 
 import { ResourceHeading } from './ResourceHeading';
 import { ResourceInfoSkeleton } from './ResourceInfoSkeleton';
@@ -243,6 +244,7 @@ export const ResourceInfo = ({
               />
               {resource.description && <DsParagraph>{resource.description}</DsParagraph>}
               {resource.rightDescription && <DsParagraph>{resource.rightDescription}</DsParagraph>}
+              <ResourcePackages resourceIdentifier={resource.identifier} />
               {isExpired && <DsParagraph>{isExpiredDescription}</DsParagraph>}
             </div>
             {displayResourceAlert ? (

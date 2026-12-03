@@ -3,6 +3,7 @@ import { DsSkeleton } from '@altinn/altinn-components';
 import type { ServiceResource } from '@/rtk/features/singleRights/singleRightsApi';
 
 import { ResourceHeading } from '../common/DelegationModal/SingleRights/ResourceHeading';
+import { ResourcePackages } from '../common/ResourcePackages/ResourcePackages';
 
 import classes from './ServicePoaDetailsHeader.module.css';
 
@@ -22,6 +23,7 @@ export const ServicePoaDetailsHeader = ({ resource, isLoading }: ServicePoaDetai
         resource={resource}
         level={1}
       />
+      <ResourcePackages resourceIdentifier={resource.identifier} />
     </div>
   );
 };
