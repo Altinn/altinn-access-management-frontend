@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Altinn.AMUI.Core.Enums;
 using Altinn.AMUI.Core.Exceptions;
 using Altinn.AMUI.Core.Helpers;
+using Altinn.AMUI.Core.Models.Request.Frontend;
 using Altinn.AMUI.Core.Services.Interfaces;
 using Altinn.AMUI.Filters;
 using Microsoft.AspNetCore.Authorization;
@@ -47,6 +48,7 @@ namespace Altinn.AMUI.Controllers
         [HttpGet]
         [Authorize]
         [Route("sent")]
+        [ProducesResponseType(typeof(IEnumerable<RequestFE>), StatusCodes.Status200OK)]
         public async Task<ActionResult> GetSentRequests([FromQuery] Guid party, [FromQuery] Guid? to, [FromQuery] List<RequestStatus> status, [FromQuery] string type, CancellationToken cancellationToken)
         {
             try
@@ -78,6 +80,7 @@ namespace Altinn.AMUI.Controllers
         [HttpGet]
         [Authorize]
         [Route("sent/resource")]
+        [ProducesResponseType(typeof(IEnumerable<EnrichedResourceRequest>), StatusCodes.Status200OK)]
         public async Task<ActionResult> GetEnrichedSentResourceRequests([FromQuery] Guid party, [FromQuery] Guid? to, [FromQuery] List<RequestStatus> status, CancellationToken cancellationToken)
         {
             try
@@ -114,6 +117,7 @@ namespace Altinn.AMUI.Controllers
         [HttpGet]
         [Authorize]
         [Route("sent/package")]
+        [ProducesResponseType(typeof(IEnumerable<EnrichedPackageRequest>), StatusCodes.Status200OK)]
         public async Task<ActionResult> GetEnrichedSentPackageRequests([FromQuery] Guid party, [FromQuery] Guid? to, [FromQuery] List<RequestStatus> status, CancellationToken cancellationToken)
         {
             try
@@ -151,6 +155,7 @@ namespace Altinn.AMUI.Controllers
         [HttpGet]
         [Authorize]
         [Route("received")]
+        [ProducesResponseType(typeof(IEnumerable<RequestFE>), StatusCodes.Status200OK)]
         public async Task<ActionResult> GetReceivedRequests([FromQuery] Guid party, [FromQuery] Guid? from, [FromQuery] List<RequestStatus> status, [FromQuery] string type, CancellationToken cancellationToken)
         {
             try
@@ -182,6 +187,7 @@ namespace Altinn.AMUI.Controllers
         [HttpGet]
         [Authorize]
         [Route("received/resource")]
+        [ProducesResponseType(typeof(IEnumerable<EnrichedResourceRequest>), StatusCodes.Status200OK)]
         public async Task<ActionResult> GetEnrichedReceivedResourceRequests([FromQuery] Guid party, [FromQuery] Guid? from, [FromQuery] List<RequestStatus> status, CancellationToken cancellationToken)
         {
             try
@@ -218,6 +224,7 @@ namespace Altinn.AMUI.Controllers
         [HttpGet]
         [Authorize]
         [Route("received/package")]
+        [ProducesResponseType(typeof(IEnumerable<EnrichedPackageRequest>), StatusCodes.Status200OK)]
         public async Task<ActionResult> GetEnrichedReceivedPackageRequests([FromQuery] Guid party, [FromQuery] Guid? from, [FromQuery] List<RequestStatus> status, CancellationToken cancellationToken)
         {
             try
@@ -254,6 +261,7 @@ namespace Altinn.AMUI.Controllers
         [HttpGet]
         [Authorize]
         [Route("sent/count")]
+        [ProducesResponseType(typeof(int), StatusCodes.Status200OK)]
         public async Task<ActionResult> GetSentRequestsCount([FromQuery] Guid party, [FromQuery] Guid? to, [FromQuery] List<RequestStatus> status, CancellationToken cancellationToken)
         {
             try
@@ -285,6 +293,7 @@ namespace Altinn.AMUI.Controllers
         [HttpGet]
         [Authorize]
         [Route("received/count")]
+        [ProducesResponseType(typeof(int), StatusCodes.Status200OK)]
         public async Task<ActionResult> GetReceivedRequestsCount([FromQuery] Guid party, [FromQuery] Guid? from, [FromQuery] List<RequestStatus> status, CancellationToken cancellationToken)
         {
             try
@@ -316,6 +325,7 @@ namespace Altinn.AMUI.Controllers
         [HttpGet]
         [Authorize]
         [Route("received/count/subunits")]
+        [ProducesResponseType(typeof(IEnumerable<ReceivedRequestCountSubunitFE>), StatusCodes.Status200OK)]
         public async Task<ActionResult> GetReceivedRequestsCountForSubunits([FromQuery] Guid party, [FromQuery] Guid? from, [FromQuery] List<RequestStatus> status, CancellationToken cancellationToken)
         {
             try
@@ -346,6 +356,7 @@ namespace Altinn.AMUI.Controllers
         [HttpGet]
         [Authorize]
         [Route("{id}")]
+        [ProducesResponseType(typeof(RequestFE), StatusCodes.Status200OK)]
         public async Task<ActionResult> GetRequest([FromQuery] Guid party, [FromRoute] Guid id, CancellationToken cancellationToken)
         {
             try
@@ -375,6 +386,7 @@ namespace Altinn.AMUI.Controllers
         [HttpGet]
         [Authorize]
         [Route("draft/{id}")]
+        [ProducesResponseType(typeof(RequestFE), StatusCodes.Status200OK)]
         public async Task<ActionResult> GetDraftRequest([FromRoute] Guid id, CancellationToken cancellationToken)
         {
             try
@@ -411,6 +423,7 @@ namespace Altinn.AMUI.Controllers
         [HttpPost]
         [Authorize]
         [Route("resource")]
+        [ProducesResponseType(typeof(RequestFE), StatusCodes.Status200OK)]
         public async Task<ActionResult> CreateResourceRequest([FromQuery] Guid party, [FromQuery] Guid to, [FromQuery] string resource, CancellationToken cancellationToken)
         {
             try
@@ -442,6 +455,7 @@ namespace Altinn.AMUI.Controllers
         [HttpPost]
         [Authorize]
         [Route("package")]
+        [ProducesResponseType(typeof(RequestFE), StatusCodes.Status200OK)]
         public async Task<ActionResult> CreatePackageRequest([FromQuery] Guid party, [FromQuery] Guid to, [FromQuery] string package, CancellationToken cancellationToken)
         {
             try
@@ -472,6 +486,7 @@ namespace Altinn.AMUI.Controllers
         [HttpDelete]
         [Authorize]
         [Route("sent/withdraw")]
+        [ProducesResponseType(typeof(RequestFE), StatusCodes.Status200OK)]
         public async Task<ActionResult> WithdrawRequest([FromQuery] Guid party, [FromQuery] Guid id, CancellationToken cancellationToken)
         {
             try
@@ -502,6 +517,7 @@ namespace Altinn.AMUI.Controllers
         [HttpPut]
         [Authorize]
         [Route("draft/confirm")]
+        [ProducesResponseType(typeof(RequestFE), StatusCodes.Status200OK)]
         public async Task<ActionResult> ConfirmRequest([FromQuery] Guid party, [FromQuery] Guid id, CancellationToken cancellationToken)
         {
             try
@@ -532,6 +548,7 @@ namespace Altinn.AMUI.Controllers
         [HttpPut]
         [Authorize]
         [Route("received/reject")]
+        [ProducesResponseType(typeof(RequestFE), StatusCodes.Status200OK)]
         public async Task<ActionResult> RejectRequest([FromQuery] Guid party, [FromQuery] Guid id, CancellationToken cancellationToken)
         {
             try
@@ -562,6 +579,7 @@ namespace Altinn.AMUI.Controllers
         [HttpPut]
         [Authorize]
         [Route("received/approve")]
+        [ProducesResponseType(typeof(RequestFE), StatusCodes.Status200OK)]
         public async Task<ActionResult> ApproveRequest([FromQuery] Guid party, [FromQuery] Guid id, CancellationToken cancellationToken)
         {
             try
