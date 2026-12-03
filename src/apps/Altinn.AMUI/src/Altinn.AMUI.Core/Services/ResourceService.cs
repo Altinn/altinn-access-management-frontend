@@ -135,8 +135,11 @@ namespace Altinn.AMUI.Core.Services
 
         private static bool IsExpiredResource(ServiceResource resource)
         {
+            // Deprecated resources have been replaced by newer ones, and withdrawn resources are no longer provided
+            string status = resource.Status?.ToLower();
             return resource.ResourceType == ResourceType.MigratedApp ||
-                resource.Status?.ToLower() == "deprecated";
+                status == "deprecated" ||
+                status == "withdrawn";
         }
 
         /// <inheritdoc />
