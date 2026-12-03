@@ -4,6 +4,8 @@ import { RootProvider } from '@altinn/altinn-components';
 
 import store from '@/rtk/app/store';
 
+import { PartyRepresentationProvider } from '../PartyRepresentationContext/PartyRepresentationContext';
+
 import { ResourcePackages } from './ResourcePackages';
 
 const meta: Meta<typeof ResourcePackages> = {
@@ -13,7 +15,13 @@ const meta: Meta<typeof ResourcePackages> = {
     (Story) => (
       <Provider store={store}>
         <RootProvider>
-          <Story />
+          <PartyRepresentationProvider
+            fromPartyUuid='123'
+            toPartyUuid='123'
+            actingPartyUuid='123'
+          >
+            <Story />
+          </PartyRepresentationProvider>
         </RootProvider>
       </Provider>
     ),

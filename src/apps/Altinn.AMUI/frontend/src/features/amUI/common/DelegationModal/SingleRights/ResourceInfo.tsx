@@ -43,6 +43,7 @@ export interface ResourceInfoProps {
   toPartyName?: string;
   /** An action taken outside the dialog (e.g. from a list) that failed; shown in the resource alert. */
   actionError?: ActionError | null;
+  packageLink?: 'packagesTab' | 'poaOverview';
 }
 
 export const ResourceInfo = ({
@@ -51,6 +52,7 @@ export const ResourceInfo = ({
   availableActions,
   toPartyName,
   actionError,
+  packageLink,
 }: ResourceInfoProps) => {
   const isSmall = useIsMobileOrSmaller();
   const { t } = useTranslation();
@@ -244,7 +246,10 @@ export const ResourceInfo = ({
               />
               {resource.description && <DsParagraph>{resource.description}</DsParagraph>}
               {resource.rightDescription && <DsParagraph>{resource.rightDescription}</DsParagraph>}
-              <ResourcePackages resourceIdentifier={resource.identifier} />
+              <ResourcePackages
+                resourceIdentifier={resource.identifier}
+                linkTo={packageLink}
+              />
               {isExpired && <DsParagraph>{isExpiredDescription}</DsParagraph>}
             </div>
             {displayResourceAlert ? (

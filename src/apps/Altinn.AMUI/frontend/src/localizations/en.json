@@ -89,6 +89,8 @@
     "show_more": "Show more",
     "show_deleted": "Show deleted",
     "show_less": "Show less",
+    "count_more": "{{count}} more",
+    "and": "and",
     "technical_error": "Sorry, a technical error has occurred. Please contact Altinn user service if the problem persists.",
     "time_of_error": "Error occurred at time: {{time}}",
     "trace_id": "Reference: {{traceId}}",

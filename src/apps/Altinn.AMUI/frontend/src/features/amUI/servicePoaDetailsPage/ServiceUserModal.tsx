@@ -67,6 +67,7 @@ export const ServiceUserModal = ({
             resource={resource}
             availableActions={availableActions}
             actionError={actionError}
+            packageLink='poaOverview'
           />
         </PartyRepresentationProvider>
       </div>
