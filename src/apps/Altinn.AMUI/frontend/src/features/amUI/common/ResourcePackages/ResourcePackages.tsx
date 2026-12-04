@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { DsLink, DsParagraph } from '@altinn/altinn-components';
 
 import { useSearchQuery, type AccessPackage } from '@/rtk/features/accessPackageApi';
@@ -17,6 +17,7 @@ interface ResourcePackagesProps {
 export const ResourcePackages = ({ resourceIdentifier, linkTo }: ResourcePackagesProps) => {
   const { t, i18n } = useTranslation();
   const [showAll, setShowAll] = React.useState(false);
+  const { search } = useLocation();
   const { data: isAdmin } = useGetIsAdminQuery();
   const { fromParty } = usePartyRepresentation();
   const { data: accessAreas } = useSearchQuery({
@@ -44,7 +45,7 @@ export const ResourcePackages = ({ resourceIdentifier, linkTo }: ResourcePackage
     linkTo === 'packagesTab' ? (
       <DsLink asChild>
         <Link
-          to={{ hash: '#packages' }}
+          to={{ search, hash: '#packages' }}
           state={{ packageId: pkg.id }}
           onClick={(event) => event.currentTarget.closest('dialog')?.close()}
         >
