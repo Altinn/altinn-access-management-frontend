@@ -274,6 +274,7 @@ export const ConsentRequestPage = () => {
       account={account}
       isLoading={isLoadingRequest}
       requestPartyUuid={request?.fromParty.id}
+      skipPartyRedirect
       error={error}
       heading={heading}
       body={body}

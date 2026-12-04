@@ -21,7 +21,13 @@ interface RequestPageLayoutProps {
    * the user is redirected to switch reportee before the page is shown.
    */
   requestPartyUuid?: string;
-  requireRequestParty?: boolean;
+  /**
+   * By default the user is redirected to switch active party to the request party
+   * before the page is shown. Set to true when the page doesn't act on behalf of the
+   * active party and only needs the request party for display (e.g. in the header).
+   */
+  skipPartyRedirect?: boolean;
+  useP?: boolean;
   error?: React.ReactNode;
   heading?: React.ReactNode;
   body?: React.ReactNode;
@@ -32,7 +38,7 @@ export const RequestPageLayout = ({
   account,
   isLoading,
   requestPartyUuid,
-  requireRequestParty,
+  skipPartyRedirect,
   error,
   heading,
   body,
@@ -45,11 +51,11 @@ export const RequestPageLayout = ({
 
   const languageCode = useLanguageCode();
 
-  const partyUuid = useRedirectToRequestParty(requireRequestParty ? requestPartyUuid : undefined);
+  const partyUuid = useRedirectToRequestParty(!skipPartyRedirect ? requestPartyUuid : undefined);
   // While a reportee switch is pending, keep showing the loading state so the
   // page content isn't shown for the wrong party before the redirect happens.
   const isChangingParty =
-    !!requestPartyUuid && requireRequestParty && requestPartyUuid !== partyUuid;
+    !!requestPartyUuid && !skipPartyRedirect && requestPartyUuid !== partyUuid;
   const showLoading = isLoading || isChangingParty;
 
   const { header } = useHeader({
@@ -58,7 +64,7 @@ export const RequestPageLayout = ({
   });
 
   let accountSelector = header.accountSelector;
-  if (requireRequestParty) {
+  if (skipPartyRedirect) {
     const currentAccount =
       header.accountSelector?.accountMenu?.items.find(
         (item) => item.id.toLowerCase() === requestPartyUuid?.toLocaleLowerCase(),
