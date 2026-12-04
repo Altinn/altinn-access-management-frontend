@@ -152,6 +152,7 @@ export const PendingRequestsList = ({
         <ResourceInfo
           resource={selectedResource}
           availableActions={[DelegationAction.REQUEST]}
+          packageLink='packagesTab'
         />
       ) : (
         <ResourceList
