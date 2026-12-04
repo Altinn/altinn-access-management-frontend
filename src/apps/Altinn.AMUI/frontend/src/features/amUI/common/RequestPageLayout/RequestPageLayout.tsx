@@ -126,7 +126,7 @@ export const RequestPageLayout = ({
       >
         {showLoading && <LoadingState />}
         {!showLoading && pageError && <div className={classes.centerBlock}>{pageError}</div>}
-        {!showLoading && !hasPartySwitchFailed && isPartyConfirmed && hasContent && (
+        {!showLoading && !hasPartySwitchFailed && isPartyConfirmed && hasContent && !pageError && (
           <div className={classes.centerBlock}>
             {backToPage && (
               <DsButton
