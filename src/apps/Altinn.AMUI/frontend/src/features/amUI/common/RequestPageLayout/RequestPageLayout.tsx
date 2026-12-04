@@ -57,10 +57,22 @@ export const RequestPageLayout = ({
     hideSidebarItems: true,
   });
 
-  const currentAccount =
-    header.accountSelector?.accountMenu?.items.find(
-      (item) => item.id.toLowerCase() === requestPartyUuid?.toLocaleLowerCase(),
-    ) ?? header.accountSelector?.accountMenu.currentAccount;
+  let accountSelector = header.accountSelector;
+  if (requireRequestParty) {
+    const currentAccount =
+      header.accountSelector?.accountMenu?.items.find(
+        (item) => item.id.toLowerCase() === requestPartyUuid?.toLocaleLowerCase(),
+      ) ?? header.accountSelector?.accountMenu.currentAccount;
+
+    accountSelector = {
+      ...header.accountSelector,
+      accountMenu: {
+        ...header.accountSelector?.accountMenu,
+        items: header.accountSelector?.accountMenu?.items ?? [],
+        currentAccount: currentAccount,
+      },
+    };
+  }
 
   return (
     <RootProvider languageCode={languageCode}>
@@ -71,16 +83,7 @@ export const RequestPageLayout = ({
         header={{
           ...header,
           disableAccountSelection: true,
-          accountSelector: !requireRequestParty
-            ? {
-                ...header.accountSelector,
-                accountMenu: {
-                  ...header.accountSelector?.accountMenu,
-                  items: header.accountSelector?.accountMenu?.items ?? [],
-                  currentAccount: currentAccount,
-                },
-              }
-            : header.accountSelector,
+          accountSelector: accountSelector,
           desktopMenu: {
             ...header.desktopMenu,
             items: [{ groupId: 'current-user', hidden: true }],
