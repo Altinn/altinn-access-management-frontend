@@ -41,6 +41,7 @@ export const RequestPageBase = ({
       account={account}
       isLoading={isLoading ?? false}
       requestPartyUuid={requestPartyUuid}
+      requireRequestParty={true}
       error={error}
       heading={
         <DsHeading
