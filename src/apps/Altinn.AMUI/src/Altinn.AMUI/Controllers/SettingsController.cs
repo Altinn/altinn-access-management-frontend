@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 using Altinn.AMUI.Core.Configuration;
 using Altinn.AMUI.Core.Helpers;
 using Altinn.AMUI.Core.Models.Profile;
@@ -151,7 +152,7 @@ namespace Altinn.AMUI.Controllers
         [HttpPost]
         [Authorize]
         [Route("org/{orgNumber}/notificationaddresses")]
-        public async Task<ActionResult<NotificationAddressResponse>> PostNewOrganisationNotificationAddress([FromRoute] string orgNumber, [FromBody] NotificationAddressModel notificationAddress, CancellationToken cancellationToken = default)
+        public async Task<ActionResult<NotificationAddressResponse>> PostNewOrganisationNotificationAddress([FromRoute] string orgNumber, [Required][FromBody] NotificationAddressModel notificationAddress, CancellationToken cancellationToken = default)
         {
             if (!ModelState.IsValid)
             {
@@ -224,7 +225,7 @@ namespace Altinn.AMUI.Controllers
         [HttpPut]
         [Authorize]
         [Route("org/{orgNumber}/notificationaddresses/{notificationAddressId}")]
-        public async Task<ActionResult<NotificationAddressResponse>> UpdateOrganisationNotificationAddress([FromRoute] string orgNumber, [FromRoute] int notificationAddressId, [FromBody] NotificationAddressModel notificationAddress, CancellationToken cancellationToken = default)
+        public async Task<ActionResult<NotificationAddressResponse>> UpdateOrganisationNotificationAddress([FromRoute] string orgNumber, [FromRoute] int notificationAddressId, [Required][FromBody] NotificationAddressModel notificationAddress, CancellationToken cancellationToken = default)
         {
             if (!ModelState.IsValid)
             {
