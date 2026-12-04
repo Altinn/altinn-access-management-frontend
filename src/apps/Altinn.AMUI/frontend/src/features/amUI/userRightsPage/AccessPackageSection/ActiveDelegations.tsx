@@ -55,13 +55,19 @@ export const ActiveDelegations = ({
 
   const shownPackage = modalItem ?? linkedPackage;
 
+  const hasLinkedPackage = !!linkedPackage;
   useEffect(() => {
-    if (linkedPackage) {
+    if (hasLinkedPackage) {
+      const modal = modalRef.current;
       // The tab panel is still hidden in this commit, and a hidden dialog cannot take focus
-      const frame = requestAnimationFrame(() => modalRef.current?.showModal());
-      return () => cancelAnimationFrame(frame);
+      const frame = requestAnimationFrame(() => modal?.showModal());
+      // Browser back removes the linked package without closing the dialog
+      return () => {
+        cancelAnimationFrame(frame);
+        modal?.close();
+      };
     }
-  }, [linkedPackage]);
+  }, [hasLinkedPackage]);
 
   return (
     <RestoreFocusProvider restoreFocus={restoreFocus}>
