@@ -21,6 +21,7 @@ interface RequestPageLayoutProps {
    * the user is redirected to switch reportee before the page is shown.
    */
   requestPartyUuid?: string;
+  requireRequestParty?: boolean;
   error?: React.ReactNode;
   heading?: React.ReactNode;
   body?: React.ReactNode;
@@ -31,6 +32,7 @@ export const RequestPageLayout = ({
   account,
   isLoading,
   requestPartyUuid,
+  requireRequestParty,
   error,
   heading,
   body,
@@ -43,16 +45,22 @@ export const RequestPageLayout = ({
 
   const languageCode = useLanguageCode();
 
-  const partyUuid = useRedirectToRequestParty(requestPartyUuid);
+  const partyUuid = useRedirectToRequestParty(requireRequestParty ? requestPartyUuid : undefined);
   // While a reportee switch is pending, keep showing the loading state so the
   // page content isn't shown for the wrong party before the redirect happens.
-  const isChangingParty = !!requestPartyUuid && requestPartyUuid !== partyUuid;
+  const isChangingParty =
+    !!requestPartyUuid && requireRequestParty && requestPartyUuid !== partyUuid;
   const showLoading = isLoading || isChangingParty;
 
   const { header } = useHeader({
     openAccountMenu: false,
     hideSidebarItems: true,
   });
+
+  const currentAccount =
+    header.accountSelector?.accountMenu?.items.find(
+      (item) => item.id.toLowerCase() === requestPartyUuid?.toLocaleLowerCase(),
+    ) ?? header.accountSelector?.accountMenu.currentAccount;
 
   return (
     <RootProvider languageCode={languageCode}>
@@ -63,6 +71,16 @@ export const RequestPageLayout = ({
         header={{
           ...header,
           disableAccountSelection: true,
+          accountSelector: !requireRequestParty
+            ? {
+                ...header.accountSelector,
+                accountMenu: {
+                  ...header.accountSelector?.accountMenu,
+                  items: header.accountSelector?.accountMenu?.items ?? [],
+                  currentAccount: currentAccount,
+                },
+              }
+            : header.accountSelector,
           desktopMenu: {
             ...header.desktopMenu,
             items: [{ groupId: 'current-user', hidden: true }],

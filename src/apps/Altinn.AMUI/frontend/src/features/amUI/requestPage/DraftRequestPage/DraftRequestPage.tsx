@@ -205,6 +205,7 @@ export const DraftRequestPage = () => {
       error={error}
       isLoading={isInitialLoad}
       requestPartyUuid={representativeRequest?.from.id}
+      requireRequestParty
       heading={heading}
       body={body}
     />
