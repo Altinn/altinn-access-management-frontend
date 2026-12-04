@@ -214,7 +214,7 @@ test.describe('Fullmaktsoversikt', () => {
         await visFlere.click();
       });
 
-      await test.step('Alle pakkene vises som liste', async () => {
+      await test.step('Alle pakkene vises', async () => {
         await expect(fullmaktsoversiktPage.visFaerrePakkerKnapp).toHaveAttribute(
           'aria-expanded',
           'true',
