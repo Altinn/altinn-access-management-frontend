@@ -58,7 +58,11 @@ const SingleRightsSectionContent = ({ isReportee }: { isReportee: boolean }) => 
     },
   );
 
-  const availableActions = getAvailableActions({ canGiveAccess, canRequestAccess });
+  const availableActions = getAvailableActions({
+    canGiveAccess,
+    canRequestAccess,
+    isRightsLocked: toParty?.isRightsLocked,
+  });
 
   const modalRef = React.useRef<HTMLDialogElement>(null);
   const [selectedResource, setSelectedResource] = React.useState<ServiceResource | null>(null);
