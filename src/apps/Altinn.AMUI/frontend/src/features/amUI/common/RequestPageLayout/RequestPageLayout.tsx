@@ -27,7 +27,6 @@ interface RequestPageLayoutProps {
    * active party and only needs the request party for display (e.g. in the header).
    */
   skipPartyRedirect?: boolean;
-  useP?: boolean;
   error?: React.ReactNode;
   heading?: React.ReactNode;
   body?: React.ReactNode;
