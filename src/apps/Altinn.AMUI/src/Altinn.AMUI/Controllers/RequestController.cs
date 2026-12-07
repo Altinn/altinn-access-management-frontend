@@ -76,6 +76,7 @@ namespace Altinn.AMUI.Controllers
         /// <param name="status">Status filter</param>
         /// <param name="cancellationToken">Cancellation token</param>
         /// <response code="400">Bad Request</response>
+        /// <response code="404">Not Found</response>
         /// <response code="500">Internal Server Error</response>
         [HttpGet]
         [Authorize]
@@ -113,6 +114,7 @@ namespace Altinn.AMUI.Controllers
         /// <param name="status">Status filter</param>
         /// <param name="cancellationToken">Cancellation token</param>
         /// <response code="400">Bad Request</response>
+        /// <response code="404">Not Found</response>
         /// <response code="500">Internal Server Error</response>
         [HttpGet]
         [Authorize]
@@ -183,6 +185,7 @@ namespace Altinn.AMUI.Controllers
         /// <param name="status">Status filter</param>
         /// <param name="cancellationToken">Cancellation token</param>
         /// <response code="400">Bad Request</response>
+        /// <response code="404">Not Found</response>
         /// <response code="500">Internal Server Error</response>
         [HttpGet]
         [Authorize]
@@ -220,6 +223,7 @@ namespace Altinn.AMUI.Controllers
         /// <param name="status">Status filter</param>
         /// <param name="cancellationToken">Cancellation token</param>
         /// <response code="400">Bad Request</response>
+        /// <response code="404">Not Found</response>
         /// <response code="500">Internal Server Error</response>
         [HttpGet]
         [Authorize]
@@ -382,6 +386,7 @@ namespace Altinn.AMUI.Controllers
         /// <param name="id">The request id</param>
         /// <param name="cancellationToken">Cancellation token</param>
         /// <response code="400">Bad Request</response>
+        /// <response code="404">Not Found</response>
         /// <response code="500">Internal Server Error</response>
         [HttpGet]
         [Authorize]
