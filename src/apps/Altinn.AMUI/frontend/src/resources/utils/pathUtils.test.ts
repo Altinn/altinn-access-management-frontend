@@ -12,16 +12,12 @@ const clearLanguageCookie = () => {
 describe('getInfoPortalLink', () => {
   afterEach(clearLanguageCookie);
 
-  it('builds language specific paths', () => {
-    expect(getInfoPortalLink('accessManagementHelp', 'no_nb')).toBe(
-      `${INFO_PORTAL}hjelp/tilgang-og-fullmakt/`,
-    );
-    expect(getInfoPortalLink('accessManagementHelp', 'no_nn')).toBe(
-      `${INFO_PORTAL}nn/hjelp/tilgang-og-fullmakt/`,
-    );
-    expect(getInfoPortalLink('accessManagementHelp', 'en')).toBe(
-      `${INFO_PORTAL}en/help/access-and-power-of-attorney/`,
-    );
+  it.each([
+    ['no_nb', 'hjelp/tilgang-og-fullmakt/'],
+    ['no_nn', 'nn/hjelp/tilgang-og-fullmakt/'],
+    ['en', 'en/help/access-and-power-of-attorney/'],
+  ])('builds the %s path', (language, path) => {
+    expect(getInfoPortalLink('accessManagementHelp', language)).toBe(INFO_PORTAL + path);
   });
 
   it('accepts both i18n and LanguageCode style language codes', () => {
