@@ -7,12 +7,7 @@ import {
   redirectToChangeReporteeAndRedirect,
 } from '@/resources/utils/changeReporteeUtils';
 
-/**
- * Query parameter added to the return url when redirecting to change reportee. If we come back
- * with it present and the active party still doesn't match, the switch didn't take effect (e.g.
- * the cookie was rejected or shadowed by another cookie with the same name), and redirecting
- * again would loop forever.
- */
+/** Query parameter added to the return url when redirecting to change reportee. */
 export const PARTY_SWITCH_ATTEMPTED_PARAM = 'partyswitch';
 
 interface RedirectToRequestPartyResult {
