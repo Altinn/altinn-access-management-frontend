@@ -81,7 +81,7 @@ export const getYourClientsMenuItem = (
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.your_clients'),
     selected: pathname?.includes(`/${amUIPath.MyClients}`),
-    icon: { svgElement: DatabaseIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? DatabaseIcon : { svgElement: DatabaseIcon, theme: 'default' },
     as: (props) => getMenuLinkAs(props, `/${amUIPath.MyClients}`),
   };
 };
@@ -99,7 +99,7 @@ export const getUsersMenuItem = (
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.users'),
     selected: pathname?.includes(`/${amUIPath.Users}`),
-    icon: { svgElement: PersonGroupIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? PersonGroupIcon : { svgElement: PersonGroupIcon, theme: 'default' },
     as: (props) => getMenuLinkAs(props, `/${amUIPath.Users}`),
   };
 };
@@ -116,7 +116,7 @@ export const getPoaOverviewMenuItem = (
     loading: isLoading,
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.poa_overview'),
-    icon: { svgElement: KeyVerticalIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? KeyVerticalIcon : { svgElement: KeyVerticalIcon, theme: 'default' },
     selected: pathname?.includes(`/${amUIPath.PoaOverview}`),
     as: (props) => getMenuLinkAs(props, `/${amUIPath.PoaOverview}`),
   };
@@ -135,7 +135,7 @@ export const getReporteesMenuItem = (
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.reportees'),
     selected: pathname?.includes(`/${amUIPath.Reportees}`),
-    icon: { svgElement: PadlockUnlockedIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? PadlockUnlockedIcon : { svgElement: PadlockUnlockedIcon, theme: 'default' },
     as: (props) => getMenuLinkAs(props, `/${amUIPath.Reportees}`),
   };
 };
@@ -152,7 +152,7 @@ export const getConsentMenuItem = (
     loading: isLoading,
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.consent'),
-    icon: { svgElement: HandshakeIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? HandshakeIcon : { svgElement: HandshakeIcon, theme: 'default' },
     selected: pathname?.includes(`/${ConsentPath.Consent}`),
     as: (props) => getMenuLinkAs(props, `/${ConsentPath.Consent}/${ConsentPath.Active}`),
   };
@@ -170,7 +170,7 @@ export const getSystemUserMenuItem = (
     loading: isLoading,
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.systemaccess'),
-    icon: { svgElement: TenancyIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? TenancyIcon : { svgElement: TenancyIcon, theme: 'default' },
     selected: pathname?.includes(`/${SystemUserPath.SystemUser}`),
     as: (props) => getMenuLinkAs(props, `/${SystemUserPath.SystemUser}/${SystemUserPath.Overview}`),
   };
@@ -188,7 +188,7 @@ export const getClientAdministrationMenuItem = (
     loading: isLoading,
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.client_administration'),
-    icon: { svgElement: DatabaseIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? DatabaseIcon : { svgElement: DatabaseIcon, theme: 'default' },
     selected: pathname?.includes(`/${amUIPath.ClientAdministration}`),
     as: (props) => getMenuLinkAs(props, `/${amUIPath.ClientAdministration}`),
   };
@@ -207,7 +207,7 @@ export const getSettingsMenuItem = (
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.settings'),
     selected: pathname?.includes(`/${amUIPath.Settings}`),
-    icon: { svgElement: CogIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? CogIcon : { svgElement: CogIcon, theme: 'default' },
     as: (props) => getMenuLinkAs(props, `/${amUIPath.Settings}`),
   };
 };
@@ -225,7 +225,7 @@ export const getRequestsMenuItem = (
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.requests'),
     selected: pathname?.includes(`/${amUIPath.Requests}`),
-    icon: { svgElement: BellDotIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? BellDotIcon : { svgElement: BellDotIcon, theme: 'default' },
     as: (props) => getMenuLinkAs(props, `/${amUIPath.Requests}`),
   };
 };
@@ -243,7 +243,7 @@ export const getMaskinportenMenuItem = (
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.maskinporten'),
     selected: pathname?.includes(`/${amUIPath.Maskinporten}`),
-    icon: { svgElement: ApiIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? ApiIcon : { svgElement: ApiIcon, theme: 'default' },
     as: (props) => getMenuLinkAs(props, `/${amUIPath.Maskinporten}`),
   };
 };
@@ -261,7 +261,7 @@ export const getActivityLogMenuItem = (
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.activity_log'),
     selected: pathname?.includes(`/${amUIPath.ActivityLog}`),
-    icon: { svgElement: FileTextIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? FileTextIcon : { svgElement: FileTextIcon, theme: 'default' },
     as: (props: ComponentProps<typeof Link>) => getMenuLinkAs(props, `/${amUIPath.ActivityLog}`),
   };
 };
@@ -278,7 +278,7 @@ export const getBankruptcyEstateAdministrationMenuItem = (
     loading: isLoading,
     variant: isSmall ? 'default' : 'tinted',
     title: t('sidebar.bankruptcy_estate_administration'),
-    icon: { svgElement: TrendDownIcon, theme: isSmall ? 'surface' : 'default' },
+    icon: isSmall ? TrendDownIcon : { svgElement: TrendDownIcon, theme: 'default' },
     selected: pathname?.includes(`/${amUIPath.BankruptcyEstateAdministration}`),
     as: (props) => getMenuLinkAs(props, `/${amUIPath.BankruptcyEstateAdministration}`),
   };

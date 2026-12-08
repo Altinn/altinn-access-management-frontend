@@ -1,6 +1,4 @@
 import {
-  type Theme,
-  type MenuItemSize,
   type MenuItemProps,
   type GlobalMenuProps,
   type MenuItemGroups,
@@ -14,13 +12,15 @@ import {
   Buildings2Icon,
   ChatExclamationmarkIcon,
   MagnifyingGlassIcon,
+  HeartIcon,
+  BellIcon,
+  BookmarkIcon,
 } from '@navikt/aksel-icons';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { formatEntityDisplayName } from '@/resources/utils/reporteeUtils';
 import { useGetUserProfileQuery } from '@/rtk/features/userInfoApi';
-import { useIsTabletOrSmaller } from '@/resources/utils/screensizeUtils';
 import { getAfUrl, getAltinnStartPageUrl, getLogoutUrl } from '@/resources/utils/pathUtils';
 
 import { useSidebarItems } from './useSidebarItems';
@@ -48,66 +48,120 @@ const linkUrls = {
   },
 };
 
+// Profile pages live in Arbeidsflate (AF), same as the inbox
+const afProfilePaths = {
+  profile: 'profile',
+  parties: 'profile/parties',
+  notifications: 'profile/notifications',
+  savedSearches: 'profile/saved-searches',
+};
+
 export const useGlobalMenu = ({
   hideSidebarItems = false,
+  hasOnlySelfParty = false,
 }: {
   hideSidebarItems?: boolean;
+  /** The user has no other parties than themselves; AF hides the party related profile pages in that case */
+  hasOnlySelfParty?: boolean;
 } = {}) => {
   const { t, i18n } = useTranslation();
 
   const lang = i18n.language as 'no_nb' | 'no_nn' | 'en';
-  const isSm = useIsTabletOrSmaller();
   const { data: userinfo } = useGetUserProfileQuery();
 
-  const { sidebarItems, shortcutsMenuItem } = useSidebarItems({ isSmall: true });
+  const { sidebarItems } = useSidebarItems({ isSmall: true });
 
   const getLocalizedLinkUrl = (link: keyof typeof linkUrls) =>
     `${getAltinnStartPageUrl()}${linkUrls[link][lang] ?? linkUrls[link].no_nb}`;
 
-  const headerLinks: MenuItemProps[] = [
+  const getAfLinkUrl = (path: keyof typeof afProfilePaths) =>
+    `${getAfUrl()}${afProfilePaths[path]}`;
+
+  // Primary items are shown as cards in the GlobalMenu (size 'lg')
+  const appItems: MenuItemProps[] = [
     {
-      groupId: 'global',
-      icon: { svgElement: InboxFillIcon, theme: 'surface' },
+      groupId: 'apps',
+      icon: InboxFillIcon,
       id: 'inbox',
       size: 'lg',
       title: t('header.inbox'),
       href: getAfUrl(),
     },
     {
-      groupId: 'global',
-      icon: { svgElement: PadlockLockedFillIcon, theme: 'surface' },
+      groupId: 'apps',
+      icon: PadlockLockedFillIcon,
       id: 'access_management',
       size: 'lg',
       title: t('header.access_management'),
       selected: true,
-      expanded: isSm && !hideSidebarItems,
       as: (props) => (
         <Link
           to={'/'}
           {...props}
         />
       ),
-      items: sidebarItems,
     },
     {
-      groupId: 'global',
-      icon: { svgElement: MenuGridIcon, theme: 'surface' },
+      groupId: 'apps',
+      icon: MenuGridIcon,
       id: 'all_forms',
       size: 'lg',
       title: t('header.all_forms'),
       href: getLocalizedLinkUrl('forms'),
     },
     {
-      groupId: 'global',
-      icon: { svgElement: MagnifyingGlassIcon, theme: 'surface' },
+      groupId: 'apps',
+      icon: MagnifyingGlassIcon,
       id: 'search',
       size: 'lg',
       title: t('header.search'),
       href: getLocalizedLinkUrl('search'),
     },
+  ];
+
+  const profileItems: MenuItemProps[] = [
+    {
+      groupId: 'profile',
+      icon: PersonCircleIcon,
+      id: 'profile',
+      size: 'sm',
+      title: t('header.profile'),
+      href: getAfLinkUrl('profile'),
+    },
+    ...(hasOnlySelfParty
+      ? []
+      : ([
+          {
+            groupId: 'profile',
+            icon: HeartIcon,
+            id: 'profile_parties',
+            size: 'sm',
+            title: t('header.profile_parties'),
+            href: getAfLinkUrl('parties'),
+          },
+          {
+            groupId: 'profile',
+            icon: BellIcon,
+            id: 'profile_notifications',
+            size: 'sm',
+            title: t('header.profile_notifications'),
+            href: getAfLinkUrl('notifications'),
+          },
+        ] satisfies MenuItemProps[])),
+    {
+      groupId: 'profile',
+      icon: BookmarkIcon,
+      id: 'saved_searches',
+      size: 'sm',
+      title: t('header.saved_searches'),
+      href: getAfLinkUrl('savedSearches'),
+    },
+  ];
+
+  const helpItems: MenuItemProps[] = [
     {
       id: 'starte-og-drive',
-      groupId: 'links',
+      groupId: 'help',
       icon: Buildings2Icon,
       title: t('header.start_business'),
       size: 'sm',
@@ -115,22 +169,32 @@ export const useGlobalMenu = ({
     },
     {
       id: 'trenger-du-hjelp',
-      groupId: 'links',
+      groupId: 'help',
       icon: ChatExclamationmarkIcon,
       title: t('header.help'),
       size: 'sm',
       href: getLocalizedLinkUrl('help'),
     },
-    {
-      groupId: 'current-user',
-      icon: PersonCircleIcon,
-      id: 'profile',
-      size: 'sm',
-      title: t('header.profile'),
-      href: `${getAfUrl()}profile`,
-    },
-    ...(isSm && !hideSidebarItems ? shortcutsMenuItem : []),
   ];
+
+  const headerLinks: MenuItemProps[] = [...appItems, ...profileItems, ...helpItems];
+
+  // On mobile the access management pages are nested under the "Tilgangsstyring" card.
+  // Nested items share one group without dividers, so they render inside the parent's card.
+  const mobileHeaderLinks: MenuItemProps[] = hideSidebarItems
+    ? headerLinks
+    : headerLinks.map((item) =>
+        item.id === 'access_management'
+          ? {
+              ...item,
+              expanded: true,
+              items: sidebarItems.map((sidebarItem) => ({
+                ...sidebarItem,
+                groupId: 'access-management',
+              })),
+            }
+          : item,
+      );
 
   const globalMenu: GlobalMenuProps = {
     logoutButton: {
@@ -146,20 +210,16 @@ export const useGlobalMenu = ({
     changeLabel: t('header.change-label'),
   };
 
-  const groups = {
-    global: { divider: true },
-    links: { divider: true },
-    'current-user': {
+  const groups: MenuItemGroups = {
+    apps: {},
+    'access-management': { divider: false },
+    profile: {
+      divider: false,
       title: t('header.logged_in_as_name', {
         name: formatEntityDisplayName(userinfo?.party, true),
       }),
     },
-    shortcuts: {
-      divider: true,
-      title: t('header.shortcuts'),
-      defaultIconTheme: 'transparent' as Theme,
-      defaultItemSize: 'sm' as MenuItemSize,
-    },
+    help: { divider: true },
   };
 
   const desktopMenu: MenuProps = {
@@ -170,7 +230,7 @@ export const useGlobalMenu = ({
 
   const mobileMenu: MenuProps = {
     id: 'global-menu',
-    items: headerLinks,
+    items: mobileHeaderLinks,
     groups,
   };
 

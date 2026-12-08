@@ -54,7 +54,12 @@ export const useHeader = ({
   const [removeFavoriteActorUuid] = useRemoveFavoriteActorUuidMutation();
   const [updateShowDeleted] = useUpdateShowDeletedMutation();
 
-  const { globalMenu, desktopMenu, mobileMenu } = useGlobalMenu({ hideSidebarItems });
+  const hasOnlySelfParty =
+    reporteeList?.length === 1 && reporteeList[0].partyUuid === userProfile?.uuid;
+  const { globalMenu, desktopMenu, mobileMenu } = useGlobalMenu({
+    hideSidebarItems,
+    hasOnlySelfParty,
+  });
   const [updateSelectedLanguage] = useUpdateSelectedLanguageMutation();
 
   useEffect(() => {
