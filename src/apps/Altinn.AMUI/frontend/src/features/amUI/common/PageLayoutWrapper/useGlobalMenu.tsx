@@ -93,7 +93,6 @@ export const useGlobalMenu = ({
   };
 
   // On mobile the access management pages are nested under the "Tilgangsstyring" card.
-  // Nested items share one group without dividers, so they render inside the parent's card.
   const nestedSidebarItems: MenuItemProps[] = sidebarItems.map((item) => ({
     ...item,
     groupId: 'access-management',
@@ -133,6 +132,28 @@ export const useGlobalMenu = ({
     },
   ];
 
+  let multiplePartiesMenuItems: MenuItemProps[] = [];
+  if (!hasOnlySelfParty) {
+    multiplePartiesMenuItems = [
+      {
+        groupId: 'profile',
+        icon: HeartIcon,
+        id: 'profile_parties',
+        size: 'sm',
+        title: t('header.profile_parties'),
+        href: getAfLinkUrl('parties'),
+      },
+      {
+        groupId: 'profile',
+        icon: BellIcon,
+        id: 'profile_notifications',
+        size: 'sm',
+        title: t('header.profile_notifications'),
+        href: getAfLinkUrl('notifications'),
+      },
+    ] satisfies MenuItemProps[];
+  }
+
   const profileItems: MenuItemProps[] = [
     {
       groupId: 'profile',
@@ -142,26 +163,7 @@ export const useGlobalMenu = ({
       title: t('header.profile'),
       href: getAfLinkUrl('profile'),
     },
-    ...(hasOnlySelfParty
-      ? []
-      : ([
-          {
-            groupId: 'profile',
-            icon: HeartIcon,
-            id: 'profile_parties',
-            size: 'sm',
-            title: t('header.profile_parties'),
-            href: getAfLinkUrl('parties'),
-          },
-          {
-            groupId: 'profile',
-            icon: BellIcon,
-            id: 'profile_notifications',
-            size: 'sm',
-            title: t('header.profile_notifications'),
-            href: getAfLinkUrl('notifications'),
-          },
-        ] satisfies MenuItemProps[])),
+    ...multiplePartiesMenuItems,
     {
       groupId: 'profile',
       icon: BookmarkIcon,
