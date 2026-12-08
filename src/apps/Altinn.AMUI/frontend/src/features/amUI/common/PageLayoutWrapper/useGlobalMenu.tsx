@@ -17,7 +17,7 @@ import {
   BookmarkIcon,
 } from '@navikt/aksel-icons';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 import { formatEntityDisplayName } from '@/resources/utils/reporteeUtils';
 import { useGetUserProfileQuery } from '@/rtk/features/userInfoApi';
@@ -42,6 +42,7 @@ export const useGlobalMenu = ({
   hasOnlySelfParty?: boolean;
 } = {}) => {
   const { t, i18n } = useTranslation();
+  const { pathname } = useLocation();
 
   const { data: userinfo } = useGetUserProfileQuery();
 
@@ -66,12 +67,14 @@ export const useGlobalMenu = ({
   };
 
   // On mobile the access management pages are nested under the "Tilgangsstyring" card.
+
   const nestedSidebarItems: MenuItemProps[] = sidebarItems.map((item) => ({
     ...item,
     groupId: 'access-management',
   }));
   const mobileAccessManagementItem: MenuItemProps = {
     ...accessManagementItem,
+    selected: pathname === '/',
     expanded: true,
     items: nestedSidebarItems,
   };
