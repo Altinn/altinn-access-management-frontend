@@ -77,8 +77,35 @@ export const useGlobalMenu = ({
   const getAfLinkUrl = (path: keyof typeof afProfilePaths) =>
     `${getAfUrl()}${afProfilePaths[path]}`;
 
+  const accessManagementItem: MenuItemProps = {
+    groupId: 'apps',
+    icon: PadlockLockedFillIcon,
+    id: 'access_management',
+    size: 'lg',
+    title: t('header.access_management'),
+    selected: true,
+    as: (props) => (
+      <Link
+        to={'/'}
+        {...props}
+      />
+    ),
+  };
+
+  // On mobile the access management pages are nested under the "Tilgangsstyring" card.
+  // Nested items share one group without dividers, so they render inside the parent's card.
+  const nestedSidebarItems: MenuItemProps[] = sidebarItems.map((item) => ({
+    ...item,
+    groupId: 'access-management',
+  }));
+  const mobileAccessManagementItem: MenuItemProps = {
+    ...accessManagementItem,
+    expanded: true,
+    items: nestedSidebarItems,
+  };
+
   // Primary items are shown as cards in the GlobalMenu (size 'lg')
-  const appItems: MenuItemProps[] = [
+  const getAppItems = (accessManagement: MenuItemProps): MenuItemProps[] => [
     {
       groupId: 'apps',
       icon: InboxFillIcon,
@@ -87,20 +114,7 @@ export const useGlobalMenu = ({
       title: t('header.inbox'),
       href: getAfUrl(),
     },
-    {
-      groupId: 'apps',
-      icon: PadlockLockedFillIcon,
-      id: 'access_management',
-      size: 'lg',
-      title: t('header.access_management'),
-      selected: true,
-      as: (props) => (
-        <Link
-          to={'/'}
-          {...props}
-        />
-      ),
-    },
+    accessManagement,
     {
       groupId: 'apps',
       icon: MenuGridIcon,
@@ -177,24 +191,17 @@ export const useGlobalMenu = ({
     },
   ];
 
-  const headerLinks: MenuItemProps[] = [...appItems, ...profileItems, ...helpItems];
+  const desktopItems: MenuItemProps[] = [
+    ...getAppItems(accessManagementItem),
+    ...profileItems,
+    ...helpItems,
+  ];
 
-  // On mobile the access management pages are nested under the "Tilgangsstyring" card.
-  // Nested items share one group without dividers, so they render inside the parent's card.
-  const mobileHeaderLinks: MenuItemProps[] = hideSidebarItems
-    ? headerLinks
-    : headerLinks.map((item) =>
-        item.id === 'access_management'
-          ? {
-              ...item,
-              expanded: true,
-              items: sidebarItems.map((sidebarItem) => ({
-                ...sidebarItem,
-                groupId: 'access-management',
-              })),
-            }
-          : item,
-      );
+  const mobileItems: MenuItemProps[] = [
+    ...getAppItems(hideSidebarItems ? accessManagementItem : mobileAccessManagementItem),
+    ...profileItems,
+    ...helpItems,
+  ];
 
   const globalMenu: GlobalMenuProps = {
     logoutButton: {
@@ -224,13 +231,13 @@ export const useGlobalMenu = ({
 
   const desktopMenu: MenuProps = {
     id: 'global-menu',
-    items: headerLinks,
+    items: desktopItems,
     groups,
   };
 
   const mobileMenu: MenuProps = {
     id: 'global-menu',
-    items: mobileHeaderLinks,
+    items: mobileItems,
     groups,
   };
 
