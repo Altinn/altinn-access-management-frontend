@@ -62,10 +62,7 @@ export const RequestPageLayout = ({
   ) : (
     error
   );
-  // Fail closed: request content is only shown once the active party is confirmed to be
-  // the request party. This covers both a pending redirect and the gap where the content
-  // is ready but the request party isn't known yet, so the request never flashes for the
-  // wrong party before the redirect happens.
+  // Request content is only shown once the active party is confirmed to be the request party.
   const isPartyConfirmed = !!skipPartyRedirect || isSamePartyUuid(requestPartyUuid, partyUuid);
   const hasContent = !!heading && !!body;
   const showLoading = isLoading || (!pageError && hasContent && !isPartyConfirmed);
