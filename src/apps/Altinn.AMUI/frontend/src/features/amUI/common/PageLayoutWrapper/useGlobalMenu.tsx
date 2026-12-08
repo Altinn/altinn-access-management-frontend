@@ -93,12 +93,14 @@ export const useGlobalMenu = ({
   };
 
   // On mobile the access management pages are nested under the "Tilgangsstyring" card.
+  // The nested items carry the selected state, so the card itself is not selected (same as AF).
   const nestedSidebarItems: MenuItemProps[] = sidebarItems.map((item) => ({
     ...item,
     groupId: 'access-management',
   }));
   const mobileAccessManagementItem: MenuItemProps = {
     ...accessManagementItem,
+    selected: false,
     expanded: true,
     items: nestedSidebarItems,
   };
