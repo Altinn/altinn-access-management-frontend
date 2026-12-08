@@ -80,6 +80,7 @@ export const LandingPageInfoCard = ({ isLoading, isOrganization }: LandingPageIn
           !window.featureFlags?.showRolesRemovedAlert
         }
         closeButton={false}
+        closedby='none'
         onClose={closePhaseOutDialog}
         aria-labelledby={phaseOutHeadingId}
       >
