@@ -75,9 +75,13 @@ namespace Altinn.AMUI.Controllers
         /// <param name="to">The uuid of the party the accesses have been granted to</param>
         /// <param name="cancellationToken">Cancellation token.</param>
         /// <returns>A dictionary of lists (sorted by access area-id) containing all access package delegations that the right holder has on behalf of the specified right owner</returns>
+        /// <response code="200">OK</response>
+        /// <response code="204">No Content</response>
         [HttpGet]
         [Authorize]
         [Route("delegations/")]
+        [ProducesResponseType(typeof(Dictionary<Guid, List<PackagePermissionFE>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<ActionResult<Dictionary<Guid, List<PackagePermissionFE>>>> GetDelegations([FromQuery] Guid party, [FromQuery] Guid? from, [FromQuery] Guid? to, CancellationToken cancellationToken = default)
         {
             if (!ModelState.IsValid)
