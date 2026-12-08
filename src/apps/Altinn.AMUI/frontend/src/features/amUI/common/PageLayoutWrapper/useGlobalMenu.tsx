@@ -21,32 +21,9 @@ import { Link } from 'react-router';
 
 import { formatEntityDisplayName } from '@/resources/utils/reporteeUtils';
 import { useGetUserProfileQuery } from '@/rtk/features/userInfoApi';
-import { getAfUrl, getAltinnStartPageUrl, getLogoutUrl } from '@/resources/utils/pathUtils';
+import { getAfUrl, getInfoPortalLink, getLogoutUrl } from '@/resources/utils/pathUtils';
 
 import { useSidebarItems } from './useSidebarItems';
-
-const linkUrls = {
-  forms: {
-    no_nb: 'skjemaoversikt',
-    no_nn: 'skjemaoversikt',
-    en: 'forms-overview',
-  },
-  'start-business': {
-    no_nb: 'starte-og-drive',
-    no_nn: 'starte-og-drive',
-    en: 'start-and-run-business',
-  },
-  help: {
-    no_nb: 'hjelp',
-    no_nn: 'hjelp',
-    en: 'help',
-  },
-  search: {
-    no_nb: 'sok',
-    no_nn: 'sok',
-    en: 'search',
-  },
-};
 
 // Profile pages live in Arbeidsflate (AF), same as the inbox
 const afProfilePaths = {
@@ -66,13 +43,9 @@ export const useGlobalMenu = ({
 } = {}) => {
   const { t, i18n } = useTranslation();
 
-  const lang = i18n.language as 'no_nb' | 'no_nn' | 'en';
   const { data: userinfo } = useGetUserProfileQuery();
 
   const { sidebarItems } = useSidebarItems({ isSmall: true });
-
-  const getLocalizedLinkUrl = (link: keyof typeof linkUrls) =>
-    `${getAltinnStartPageUrl()}${linkUrls[link][lang] ?? linkUrls[link].no_nb}`;
 
   const getAfLinkUrl = (path: keyof typeof afProfilePaths) =>
     `${getAfUrl()}${afProfilePaths[path]}`;
@@ -120,7 +93,7 @@ export const useGlobalMenu = ({
       id: 'all_forms',
       size: 'lg',
       title: t('header.all_forms'),
-      href: getLocalizedLinkUrl('forms'),
+      href: getInfoPortalLink('formsOverview', i18n.language),
     },
     {
       groupId: 'apps',
@@ -128,7 +101,7 @@ export const useGlobalMenu = ({
       id: 'search',
       size: 'lg',
       title: t('header.search'),
-      href: getLocalizedLinkUrl('search'),
+      href: getInfoPortalLink('search', i18n.language),
     },
   ];
 
@@ -181,7 +154,7 @@ export const useGlobalMenu = ({
       icon: Buildings2Icon,
       title: t('header.start_business'),
       size: 'sm',
-      href: getLocalizedLinkUrl('start-business'),
+      href: getInfoPortalLink('startNewBusiness', i18n.language),
     },
     {
       id: 'trenger-du-hjelp',
@@ -189,7 +162,7 @@ export const useGlobalMenu = ({
       icon: ChatExclamationmarkIcon,
       title: t('header.help'),
       size: 'sm',
-      href: getLocalizedLinkUrl('help'),
+      href: getInfoPortalLink('help', i18n.language),
     },
   ];
 
