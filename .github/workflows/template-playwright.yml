@@ -43,15 +43,8 @@ jobs:
       - name: Running yarn tests
         working-directory: src/apps/Altinn.AMUI/frontend/playwright
         env:
-          USERNAME_TEST_API: ${{ secrets.USERNAME_TEST_API }}
-          PASSWORD_TEST_API: ${{ secrets.PASSWORD_TEST_API }}
-          MASKINPORTEN_CLIENT_ID: ${{ secrets.MASKINPORTEN_CLIENT_ID }}
-          MASKINPORTEN_JWK: ${{ secrets.MASKINPORTEN_JWK }}
-          MASKINPORTEN_BEHALF_OF_CLIENT_ID: ${{ secrets.MASKINPORTEN_BEHALF_OF_CLIENT_ID }}
-          MASKINPORTEN_BEHALF_OF_JWK: ${{ secrets.MASKINPORTEN_BEHALF_OF_JWK }}
-          AT22_REGISTER_SUBSCRIPTION_KEY: ${{ secrets.AT22_REGISTER_SUBSCRIPTION_KEY }}
-          AT23_REGISTER_SUBSCRIPTION_KEY: ${{ secrets.AT23_REGISTER_SUBSCRIPTION_KEY }}
-          TT02_REGISTER_SUBSCRIPTION_KEY: ${{ secrets.TT02_REGISTER_SUBSCRIPTION_KEY }}
+          # Whole .env content in one secret, parsed by loadEnv() in util/helper.ts.
+          PLAYWRIGHT_DOTENV: ${{ secrets.PLAYWRIGHT_DOTENV }}
           ENVIRONMENT: ${{ inputs.environment }}
           PROJECT: ${{ inputs.project }}
           PLAYWRIGHT_HTML_OPEN: never
