@@ -1,3 +1,5 @@
+This repository has moved to [Altinn/altinn-auth](https://github.com/Altinn/altinn-auth), in the folder [`src/apps/Altinn.AMUI`](https://github.com/Altinn/altinn-auth/tree/main/src/apps/Altinn.AMUI). It is archived and read-only.
+
 ## Deploy statuses
 
 - [![Deploy: AT](https://github.com/Altinn/altinn-access-management-frontend/actions/workflows/deploy-at.yml/badge.svg)](https://github.com/Altinn/altinn-access-management-frontend/actions/workflows/deploy-at.yml)
