@@ -1,3 +1,22 @@
+# This repository has moved
+
+The Access Management UI now lives in [Altinn/altinn-auth](https://github.com/Altinn/altinn-auth), in the folder [`src/apps/Altinn.AMUI`](https://github.com/Altinn/altinn-auth/tree/main/src/apps/Altinn.AMUI). The full commit history moved with it.
+
+This repository is archived and read-only.
+
+- Open new issues and pull requests in altinn-auth.
+- The current README is [`src/apps/Altinn.AMUI/README.md`](https://github.com/Altinn/altinn-auth/blob/main/src/apps/Altinn.AMUI/README.md) in altinn-auth. The text below is kept as it was when the code moved.
+- To continue on a branch from this repository, merge altinn-auth's `main` into it and push it to altinn-auth:
+
+  ```
+  git remote add auth https://github.com/Altinn/altinn-auth.git
+  git fetch auth
+  git merge auth/main
+  git push auth <branch>
+  ```
+
+  Changes to files under `.github/` do not follow, because the workflows were not moved.
+
 ## Deploy statuses
 
 - [![Deploy: AT](https://github.com/Altinn/altinn-access-management-frontend/actions/workflows/deploy-at.yml/badge.svg)](https://github.com/Altinn/altinn-access-management-frontend/actions/workflows/deploy-at.yml)
