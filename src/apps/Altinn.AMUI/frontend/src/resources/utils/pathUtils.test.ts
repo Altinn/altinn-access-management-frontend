@@ -25,6 +25,12 @@ describe('getInfoPortalLink', () => {
     expect(getInfoPortalLink('help', 'nb')).toBe(getInfoPortalLink('help', 'no_nb'));
   });
 
+  it('maps browser detected regional codes to the portal language', () => {
+    expect(getInfoPortalLink('help', 'en-US')).toBe(getInfoPortalLink('help', 'en'));
+    expect(getInfoPortalLink('help', 'nn-NO')).toBe(getInfoPortalLink('help', 'no_nn'));
+    expect(getInfoPortalLink('help', 'nb-NO')).toBe(getInfoPortalLink('help', 'no_nb'));
+  });
+
   it('falls back to the selectedLanguage cookie, then to bokmål', () => {
     expect(getInfoPortalLink('formsOverview')).toBe(`${INFO_PORTAL}skjemaoversikt/`);
     document.cookie = 'selectedLanguage=en; path=/';

@@ -49,10 +49,11 @@ const getInfoPortalHost = () => {
 
 type InfoPortalLanguage = 'nb' | 'nn' | 'en';
 
-// Accepts both the i18n language codes (no_nb, no_nn, en) and the LanguageCode values (nb, nn, en)
+// Accepts the i18n language codes (no_nb, no_nn, en), the LanguageCode values (nb, nn, en) and
+// browser detected regional codes such as en-US or nn-NO, which i18next keeps in i18n.language.
 const getInfoPortalLanguage = (language?: string | null): InfoPortalLanguage => {
-  if (language === 'en') return 'en';
-  if (language === 'no_nn' || language === 'nn') return 'nn';
+  if (language?.startsWith('en')) return 'en';
+  if (language === 'no_nn' || language?.startsWith('nn')) return 'nn';
   return 'nb';
 };
 
