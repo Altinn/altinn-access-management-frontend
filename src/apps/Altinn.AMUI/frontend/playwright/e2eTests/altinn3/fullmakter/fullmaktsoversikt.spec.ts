@@ -49,7 +49,6 @@ const PAKKE = { urn: 'urn:altinn:accesspackage:posttjenester', navn: 'Posttjenes
 const TJENESTE = {
   id: 'app_ttd_ttd-bruno-tilgangspakke-app',
   navn: 'ttd-bruno-tilgangspakke-app',
-  antallPakker: 7,
   pakke: 'Renovasjon',
 };
 
@@ -208,9 +207,14 @@ test.describe('Fullmaktsoversikt', () => {
         await fullmaktsoversiktPage.goToTjenesteViaUrl(TJENESTE.id, TJENESTE.navn);
       });
 
+      // The number of packages differs between environments, so N is read from the page.
+      let skjulte = 0;
       await test.step('Tre pakker vises, resten ligger bak «N til»', async () => {
-        const visFlere = fullmaktsoversiktPage.visFlerePakkerKnapp(TJENESTE.antallPakker - 3);
+        const visFlere = fullmaktsoversiktPage.visFlerePakkerKnapp;
         await expect(visFlere).toHaveAttribute('aria-expanded', 'false');
+        await expect(fullmaktsoversiktPage.tjenestensPakkeLenker).toHaveCount(3);
+        skjulte = await fullmaktsoversiktPage.antallSkjultePakker();
+        expect(skjulte).toBeGreaterThan(0);
         await visFlere.click();
       });
 
@@ -219,6 +223,7 @@ test.describe('Fullmaktsoversikt', () => {
           'aria-expanded',
           'true',
         );
+        await expect(fullmaktsoversiktPage.tjenestensPakkeLenker).toHaveCount(3 + skjulte);
         await expect(fullmaktsoversiktPage.tjenestensPakkeLenke(TJENESTE.pakke)).toBeVisible();
       });
 

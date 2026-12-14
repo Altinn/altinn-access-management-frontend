@@ -83,12 +83,26 @@ export class FullmaktsoversiktPage {
     return this.page.getByRole('link', { name: pakkeNavn, exact: true });
   }
 
-  /** "N til" — expands the packages that do not fit on the line. */
-  visFlerePakkerKnapp(antall: number): Locator {
+  /** "N til" — expands the packages that do not fit on the line. N depends on the environment's data. */
+  get visFlerePakkerKnapp(): Locator {
+    const [before, after] = this.texts.common.count_more.split('{{count}}');
     return this.page.getByRole('button', {
-      name: this.texts.common.count_more.replace('{{count}}', String(antall)),
-      exact: true,
+      name: new RegExp(`^${escapeRegExp(before)}\\d+${escapeRegExp(after)}$`),
     });
+  }
+
+  /** Reads N from the "N til" button. */
+  async antallSkjultePakker(): Promise<number> {
+    const tekst = (await this.visFlerePakkerKnapp.textContent()) ?? '';
+    return Number(tekst.match(/\d+/)?.[0]);
+  }
+
+  /** The package links in "Tilhører tilgangspakkene: …". */
+  get tjenestensPakkeLenker(): Locator {
+    return this.page
+      .getByRole('paragraph')
+      .filter({ hasText: this.texts.common.belongs_to_package_other })
+      .getByRole('link');
   }
 
   /**
