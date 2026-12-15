@@ -18,7 +18,7 @@ COPY src/apps/Altinn.AMUI/src/ src/
 RUN dotnet publish src/Altinn.AMUI/Altinn.AMUI.csproj -c Release -o /app_output
 
 # Building the final image
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine@sha256:27b6b84beeede74fd16886177d360799c8e4299ceadfbd64eef57bafead7878a AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine@sha256:9dd98219c969bce690111b002347724bbcb903c4604ec3bd09b452ed640b816a AS final
 
 WORKDIR /app
 EXPOSE 80
