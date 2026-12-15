@@ -109,6 +109,7 @@ The project includes support for Maskinporten authentication for thorough integr
 
 3. **Configure environment variables**:
    - Copy `playwright/config/env.example` to `playwright/config/.env`
+   - In CI the whole `.env` content lives in one GitHub secret, `PLAYWRIGHT_DOTENV`, which `loadEnv()` parses
    - Fill in the required values:
      - `MASKINPORTEN_CLIENT_ID`: Your client ID from step 2
      - `MASKINPORTEN_JWK`: The private key from step 1 (as JSON string)

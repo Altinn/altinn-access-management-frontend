@@ -24,7 +24,9 @@ export function currentEnv(): string {
 /**
  * Loads the playwright/config .env files for a given environment, in the same
  * order and with the same override semantics as playwright.config.ts:
- *   .env -> .env.<env> -> .env.local -> .env.<env>.local
+ *   .env -> .env.<env> -> .env.local -> .env.<env>.local -> $PLAYWRIGHT_DOTENV
+ *
+ * PLAYWRIGHT_DOTENV holds .env-formatted content (set from a single GitHub secret in CI).
  *
  * Shared by the standalone Tenor CLIs (run via tsx) so they don't each re-declare
  * their own loader. Pass `override: false` to keep already-set process.env values
@@ -41,6 +43,14 @@ export function loadEnv(envName: string, { override = true }: { override?: boole
     ],
     override,
   });
+
+  // CI: one secret holding the whole .env content instead of one secret per variable.
+  const dotenvContent = process.env.PLAYWRIGHT_DOTENV;
+  if (dotenvContent) {
+    dotenv.populate(process.env as Record<string, string>, dotenv.parse(dotenvContent), {
+      override,
+    });
+  }
 }
 
 /**
